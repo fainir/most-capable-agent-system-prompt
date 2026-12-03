@@ -49,7 +49,7 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
-I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) gives you a personal allowance for its built-in assistant. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
+**Draft a project update in Plainer.** Open a project note, choose **Ask AI**, and enter “Draft a short project update from this note. Include decisions, blockers and next actions.” Check the result against your note. I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) includes a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
 
 For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed) or [add it to your RSS reader](https://myfeed.space/ai/rss.xml?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed).
 
