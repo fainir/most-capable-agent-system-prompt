@@ -45,7 +45,7 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a conversion after a retry.** [Run the inquiry and booking exercise](examples/betterloop-inquiry-bookings.md) to check that a confirmation counts once and that an analytics opt-out still preserves the inquiry in your app.
 
-**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account.
+**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
