@@ -14,3 +14,11 @@ Try a small export in a guest library before moving your bookmarks. Use a fresh 
 4. Choose **Import 1 link** to save the sample. Close Settings and find the sample in **All saved**. Compare the card’s **Saved** age with the date in the table. These samples should show an age in years. Reload and confirm the sample and its **Saved** label are the same.
 
 If the preview looks right, choose your own export from the same import panel and review the preview before saving it. Browser bookmark exports use the HTML format. [Export bookmarks from Chrome](https://support.google.com/chrome/answer/96816?hl=en) · [Export bookmarks from Firefox](https://support.mozilla.org/en-US/kb/export-firefox-bookmarks-to-backup-or-transfer).
+
+## Check repeated bookmarks
+
+Omux’s [merged bookmark import fix](https://github.com/bibek200620/omux/pull/28) counts accepted bookmarks after deduplication. You can try the same case in KeepFinding.
+
+1. Download the [duplicate-heavy bookmarks HTML file](browser-bookmark-duplicate-test.html) using the same GitHub download steps above. It has 2,000 copies of the first URL, then one second URL.
+2. In a signed-out browser, open the [KeepFinding bookmarks preview](https://keepfind.ing/?import=1&utm_source=github&utm_medium=readme&utm_campaign=omux_bookmark_import) and choose the downloaded file.
+3. Check that the preview shows **2 links** and **1,999 repeated in the file**. You can close it before saving.
