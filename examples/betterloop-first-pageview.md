@@ -176,6 +176,36 @@ If the page says the check is disabled, verify all three variables in the deploy
 
 The example sends the public write key, origin, pathname, time and a fresh ID. It omits cookies and referrers. Betterloop receives the browser User-Agent and uses the request IP for rate limiting. If your site uses a Content Security Policy, allow `https://betterloopai.com` in `connect-src` and follow your site’s script policy. Remove the check route and its environment variables when you finish. For regular monitoring, apply your site’s analytics choice when using the [installation guide](https://betterloopai.com/docs/install). [Betterloop data handling](https://betterloopai.com/docs/privacy) · [Astro script handling](https://docs.astro.build/en/guides/client-side-scripts/).
 
+## Measure App Store clicks from your guides
+
+Start with your homepage and one guide. In App Store Connect, open **Analytics → Acquisition → Campaigns** and generate a different link for each page. Use the complete links as the `href` values on your existing download buttons. If Campaigns is unavailable while Apple collects app activity, start with the website click counts below.
+
+Apple’s first-time download count uses a 24-hour window after a campaign link visit. A new campaign takes at least 24 hours to appear, and small results may be withheld. Treat a hidden count as unknown and compare dates once both sources have reported. [Apple campaign links](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links).
+
+To also count clicks in Betterloop, give the homepage link the ID `home-app-store` and the guide link `guide-app-store`. Keep both as ordinary links. On each page, run this script after the link is in the DOM. Load the SDK after opt-in and set `data-analytics-consent="granted"` on the root HTML element while the choice is active. On withdrawal, remove that attribute and call `Betterloop.shutdown({ discard: true })` to stop collection and discard queued events. [SDK installation](https://betterloopai.com/docs/install#custom-events).
+
+```js
+const storeLinks = [
+  ["home-app-store", "app_store_click_home"],
+  ["guide-app-store", "app_store_click_guide"],
+];
+
+for (const [id, eventName] of storeLinks) {
+  document.getElementById(id)?.addEventListener("click", () => {
+    if (
+      document.documentElement.dataset.analyticsConsent !== "granted" ||
+      navigator.globalPrivacyControl === true ||
+      navigator.doNotTrack === "1"
+    ) {
+      return;
+    }
+    window.Betterloop?.track?.(eventName);
+  });
+}
+```
+
+In a staging project, opt in and activate each link once. Check that each destination opens. In your project’s **Analytics**, **Custom events by name** should show one event under each name. Repeat after declining or withdrawing analytics and check that both links still work without sending new named events. The script sends fixed names without campaign tokens or other custom attributes. Use Apple’s download counts alongside Betterloop’s click totals, since the two reports measure different actions. [Betterloop custom event setup](https://betterloopai.com/docs/analytics?utm_source=github&utm_medium=readme&utm_campaign=app_store_guide_clicks#custom-event-counts).
+
 ## Read the pageview count in Claude Code
 
 After Betterloop receives the event, [connect Claude Code to Betterloop](https://betterloopai.com/docs/mcp/from-coding-agent-claude). The Betterloop API key can read every project in your account. Set it in your terminal environment and use the guide’s command, which saves a reference to the variable.
