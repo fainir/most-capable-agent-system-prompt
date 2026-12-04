@@ -94,6 +94,88 @@ On the deployed page, confirm one `POST /api/ingest` response of `200` with `{"o
 
 Use pageview totals for this example. Each load sends a fresh ID and the code keeps that ID in memory for the request. The request omits cookies and referrers. Your privacy note should name Betterloop and describe the received origin, path, timestamp, ID and browser User-Agent. Betterloop uses the request IP for rate limiting. [Betterloop data handling](https://betterloopai.com/docs/privacy).
 
+## Send a first pageview from Astro
+
+Use this temporary page in a static Astro site to send one test visit from a specific deployment. The page waits for a click before sending the visit.
+
+1. Open **Setup** in a [Free Betterloop project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_first_pageview) and copy its public project write key. If the project uses **Settings → Allowed origins**, add your exact HTTPS origin.
+2. Set `PUBLIC_BETTERLOOP_CHECK=true`, `PUBLIC_BETTERLOOP_ORIGIN` to that origin without a trailing slash, and `PUBLIC_BETTERLOOP_WRITE_KEY` to your public `bl_` or `fp_` write key in the test deployment’s build environment. Leave `PUBLIC_BETTERLOOP_CHECK` unset in other builds.
+3. Save this as `src/pages/betterloop-check.astro`. Build and deploy to the configured origin.
+
+```astro
+---
+const origin = import.meta.env.PUBLIC_BETTERLOOP_ORIGIN;
+const key = import.meta.env.PUBLIC_BETTERLOOP_WRITE_KEY;
+const enabled = import.meta.env.PROD &&
+  import.meta.env.PUBLIC_BETTERLOOP_CHECK === 'true' &&
+  Boolean(origin && (key?.startsWith('bl_') || key?.startsWith('fp_')));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Betterloop pageview check</title>
+  </head>
+  <body>
+    <h1>Betterloop pageview check</h1>
+    {enabled ? (
+      <>
+        <button id="send-pageview" type="button" data-origin={origin} data-key={key} disabled>
+          Send test pageview
+        </button>
+        <p id="pageview-status" role="status"></p>
+      </>
+    ) : <p>The pageview check is disabled in this build.</p>}
+    <script>
+      const button = document.querySelector('#send-pageview');
+      const status = document.querySelector('#pageview-status');
+      const privacy = navigator as Navigator & { globalPrivacyControl?: boolean };
+
+      if (button instanceof HTMLButtonElement && status) {
+        if (location.origin !== button.dataset.origin) {
+          status.textContent = 'Open the check on the configured origin.';
+        } else if (privacy.doNotTrack === '1' || privacy.globalPrivacyControl === true) {
+          status.textContent = 'Your browser privacy preference keeps this check off.';
+        } else {
+          button.disabled = false;
+          button.addEventListener('click', async () => {
+            button.disabled = true;
+            status.textContent = 'Sending test pageview…';
+            try {
+              const response = await fetch('https://betterloopai.com/api/ingest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'omit',
+                referrerPolicy: 'no-referrer',
+                body: JSON.stringify({
+                  key: button.dataset.key,
+                  sid: crypto.randomUUID(),
+                  url: location.origin,
+                  events: [{ t: 'pageview', ts: Date.now(), path: location.pathname }],
+                }),
+              });
+              status.textContent = response.status === 200 && (await response.json()).ok === true
+                ? 'Betterloop accepted the test pageview.'
+                : `Check the ingest response in Network (HTTP ${response.status}).`;
+            } catch {
+              status.textContent = 'Could not confirm the test pageview. Check the Network panel.';
+            }
+          }, { once: true });
+        }
+      }
+    </script>
+  </body>
+</html>
+```
+
+Open `/betterloop-check/` under your Astro base path. With `build.format: 'file'` or `'preserve'`, use `/betterloop-check.html`. In your browser’s Network panel, check for zero requests to Betterloop before you click and one `POST /api/ingest` returning `200` and `{"ok":true}` afterward. In a fresh project, confirm **Connected. Events received.** in Setup. In a connected project, look for the check page’s path in Analytics. [Astro build format](https://docs.astro.build/en/reference/configuration-reference/#buildformat).
+
+If the page says the check is disabled, verify all three variables in the deployed production build. For HTTP 403, check that the exact origin is saved under **Allowed origins**. Allow up to 15 seconds for changes, then reload and try again. [Betterloop ingest contract](https://betterloopai.com/docs/api#ingest).
+
+The example sends the public write key, origin, pathname, time and a fresh ID. It omits cookies and referrers. Betterloop receives the browser User-Agent and uses the request IP for rate limiting. If your site uses a Content Security Policy, allow `https://betterloopai.com` in `connect-src` and follow your site’s script policy. Remove the check route and its environment variables when you finish. For regular monitoring, apply your site’s analytics choice when using the [installation guide](https://betterloopai.com/docs/install). [Betterloop data handling](https://betterloopai.com/docs/privacy) · [Astro script handling](https://docs.astro.build/en/guides/client-side-scripts/).
+
 ## Read the pageview count in Claude Code
 
 After Betterloop receives the event, [connect Claude Code to Betterloop](https://betterloopai.com/docs/mcp/from-coding-agent-claude). The Betterloop API key can read every project in your account. Set it in your terminal environment and use the guide’s command, which saves a reference to the variable.
