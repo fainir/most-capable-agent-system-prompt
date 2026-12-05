@@ -174,7 +174,48 @@ Open `/betterloop-check/` under your Astro base path. With `build.format: 'file'
 
 If the page says the check is disabled, verify all three variables in the deployed production build. For HTTP 403, check that the exact origin is saved under **Allowed origins**. Allow up to 15 seconds for changes, then reload and try again. [Betterloop ingest contract](https://betterloopai.com/docs/api#ingest).
 
-The example sends the public write key, origin, pathname, time and a fresh ID. It omits cookies and referrers. Betterloop receives the browser User-Agent and uses the request IP for rate limiting. If your site uses a Content Security Policy, allow `https://betterloopai.com` in `connect-src` and follow your site’s script policy. Remove the check route and its environment variables when you finish. For regular monitoring, apply your site’s analytics choice when using the [installation guide](https://betterloopai.com/docs/install). [Betterloop data handling](https://betterloopai.com/docs/privacy) · [Astro script handling](https://docs.astro.build/en/guides/client-side-scripts/).
+The example sends the public write key, origin, pathname, time and a fresh ID. It omits cookies and referrers. Betterloop receives the browser User-Agent and uses the request IP for rate limiting. If your site uses a Content Security Policy, allow `https://betterloopai.com` in `connect-src` and follow your site’s script policy. Remove the check route and its environment variables when you finish. For regular monitoring, [check the install on your actual Astro pages](#check-analytics-privacy-on-an-astro-site). [Betterloop data handling](https://betterloopai.com/docs/privacy) · [Astro script handling](https://docs.astro.build/en/guides/client-side-scripts/).
+
+### Check analytics privacy on an Astro site
+
+Use your shared layout to verify the real landing and docs pages in a production build. The Betterloop SDK is bundled with your site's JavaScript. With the integration below, the pages send zero requests to Betterloop when analytics is declined or Global Privacy Control (GPC) is on at page load. While running, the SDK can send pageview, interaction, error and performance events.
+
+1. Create a [Free monitoring project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_analytics_privacy) for your test deployment. Set `PUBLIC_BETTERLOOP_WRITE_KEY` to the project's public write key and `PUBLIC_BETTERLOOP_ORIGIN` to the exact deployed origin, with no path or trailing slash. Add that origin under **Allowed origins** if you restrict them.
+2. Install the SDK from the [versioned Betterloop archive](https://betterloopai.com/docs/install#npm).
+
+   ```sh
+   npm install https://betterloopai.com/sdk/betterloop-sdk-0.1.1.tgz
+   ```
+3. Put this in `src/betterloop.ts`. Import it from a processed client-side `<script>` in the layout. Call it with your site's saved analytics choice at startup and again when the visitor changes that choice. Pass `false` until you have an explicit allow. Remove any existing Betterloop script tag from the layout so this choice controls collection.
+
+   ```ts
+   import { init, shutdown } from '@betterloop/sdk';
+
+   export function setBetterloopAnalytics(analyticsAllowed: boolean): void {
+     const key = import.meta.env.PUBLIC_BETTERLOOP_WRITE_KEY;
+
+     if (!analyticsAllowed || !import.meta.env.PROD ||
+         !key || location.origin !== import.meta.env.PUBLIC_BETTERLOOP_ORIGIN) {
+       shutdown({ discard: true });
+       return;
+     }
+
+     init({
+       key,
+       endpoint: 'https://betterloopai.com/api/ingest',
+       respectDNT: true,
+     });
+   }
+   ```
+
+Serve both pages with `Referrer-Policy: strict-origin-when-cross-origin` to limit the HTTP `Referer` on the cross-origin ingest request to your site's origin. If you use a Content Security Policy, include `https://betterloopai.com` in `connect-src`.
+
+Open the Network panel before loading the landing page and `/docs/?q=privacy-check#test`. Filter by `betterloopai.com`. Keep each tab visible for at least five seconds so the SDK can send a batch. [Chrome Network panel](https://developer.chrome.com/docs/devtools/network/reference/#payload).
+
+- With analytics declined, expect zero requests to Betterloop on both pages. Repeat with analytics allowed and GPC enabled, reloading each page after turning GPC on. [Firefox GPC setting](https://support.mozilla.org/en-US/kb/global-privacy-control).
+- In a test profile with GPC and Do Not Track off, allow analytics. On both pages, expect a successful `POST /api/ingest`. In **Payload**, find `pageview` events with `events[].path` of `/` on the landing page and `/docs/` on the docs page. The `url` field is your site's origin. Confirm the synthetic query and fragment are absent from the payload, and check that the HTTP `Referer` header is absent or contains just the site's origin.
+- With analytics allowed, repeat on a different preview origin. Also repeat with Do Not Track enabled if your test browser offers it. Expect zero requests in each case.
+- To test a queued event, open a new tab with Network recording and a saved allow choice. Load the page and immediately withdraw permission, before the first five-second batch. Check for zero requests in that tab and after reloading. For a fresh project, **Setup** should show **Connected. Events received.** after the successful requests. [Betterloop data handling](https://betterloopai.com/docs/privacy).
 
 ## Measure App Store clicks from your guides
 
