@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head><title>Free Game Dev Assets: licence changes</title></head>
+  <body>
+    <outline type="rss" text="Kenney 1-Bit Pack" title="Kenney 1-Bit Pack" xmlUrl="https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney-1-bit-pack/changes.xml" htmlUrl="https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney-1-bit-pack/" />
+    <outline type="rss" text="Kenney Pixel Platformer" title="Kenney Pixel Platformer" xmlUrl="https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney-pixel-platformer/changes.xml" htmlUrl="https://tmhsdigital.github.io/Free-Game-Dev-Assets/entry/kenney-pixel-platformer/" />
+  </body>
+</opml>
