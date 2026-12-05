@@ -106,6 +106,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note.
 
+[Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
+
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
