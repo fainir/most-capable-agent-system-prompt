@@ -22,3 +22,12 @@ Omux’s [merged bookmark import fix](https://github.com/bibek200620/omux/pull/2
 1. Download the [duplicate-heavy bookmarks HTML file](browser-bookmark-duplicate-test.html) using the same GitHub download steps above. It has 2,000 copies of the first URL, then one second URL.
 2. In a signed-out browser, open the [KeepFinding bookmarks preview](https://keepfind.ing/?import=1&utm_source=github&utm_medium=readme&utm_campaign=omux_bookmark_import) and choose the downloaded file.
 3. Check that the preview shows **2 links** and **1,999 repeated in the file**. You can close it before saving.
+
+### Remove one imported bookmark
+
+Use the two sample links in a fresh guest library to check what happens when one imported bookmark goes stale.
+
+1. From the preview, choose **Import 2 links**. Close Settings and search for **First bookmark**.
+2. Open **Options for First bookmark** and choose **Archive**. Clear or close search, then open **Archive** from the navigation menu. On a phone, open **Menu** to find it.
+3. The sample bookmark can be restored here. To remove it permanently, open its options, choose **Delete forever** and confirm that the dialog names **First bookmark**.
+4. Reload the page and search for **Second bookmark**. It should still be in your library. Search for **First bookmark** to check that the removed link stays gone.
