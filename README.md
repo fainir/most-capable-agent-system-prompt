@@ -45,6 +45,8 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a conversion.** [Check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
 
+**Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
+
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
