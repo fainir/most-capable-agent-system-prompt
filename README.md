@@ -53,6 +53,8 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
+**Keep a learning-session summary.** [Reopen and update a Markdown review checklist](examples/plainer-learning-session-summary.md) in Plainer’s guest editor.
+
 **Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
 
 **Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
