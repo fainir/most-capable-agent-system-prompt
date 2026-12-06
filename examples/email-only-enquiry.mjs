@@ -17,8 +17,8 @@ async function submitEnquiry(fields, { key, overLimit = false, mailer }) {
   const message = typeof fields.message === 'string' ? fields.message.trim() : '';
   const errors = {};
   if (!name || name.length > 100) errors.name = 'Enter a name of up to 100 characters.';
-  if (!/^[a-z0-9.!#$%&'*+/=?^_{\x60|}~-]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) ||
-      email.length > 254) {
+  if (email.length > 254 ||
+      !/^[a-z0-9.!#$%&'*+/=?^_{\x60|}~-]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email)) {
     errors.email = 'Enter a valid reply address.';
   }
   if (!message || message.length > 3000) errors.message = 'Enter a message of up to 3,000 characters.';
