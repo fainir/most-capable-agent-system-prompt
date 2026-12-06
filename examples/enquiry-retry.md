@@ -32,7 +32,7 @@ For errors that need to preserve the fields on the same page, use a same-origin 
 
 ## Check an email-only form
 
-If your site sends the enquiry to a staff inbox without keeping an application record, run six checks with a recording mail provider. This exercise uses Node.js 20 or later and fictional addresses. It makes no network calls. [Email-only example](email-only-enquiry.mjs).
+If your site sends the enquiry to a staff inbox without keeping an application record, run eight checks with a recording mail provider. This exercise uses Node.js 20 or later and fictional addresses. It makes no network calls. [Email-only example](email-only-enquiry.mjs).
 
 ```sh
 node --test examples/email-only-enquiry.mjs

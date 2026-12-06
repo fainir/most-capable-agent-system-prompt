@@ -6,6 +6,9 @@ const staffSender = 'Forms <forms@example.test>';
 const staffInbox = 'staff@example.test';
 
 async function submitEnquiry(fields, { key, overLimit = false, mailer }) {
+  if (!fields || typeof fields !== 'object' || Array.isArray(fields)) {
+    return { state: 'invalid', errors: { form: 'Send the enquiry fields together.' } };
+  }
   if (fields.website) return { state: 'ignored' };
   if (overLimit) return { state: 'limited' };
 
@@ -14,7 +17,8 @@ async function submitEnquiry(fields, { key, overLimit = false, mailer }) {
   const message = typeof fields.message === 'string' ? fields.message.trim() : '';
   const errors = {};
   if (!name || name.length > 100) errors.name = 'Enter a name of up to 100 characters.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+  if (!/^[a-z0-9.!#$%&'*+/=?^_{\x60|}~-]{1,64}@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) ||
+      email.length > 254) {
     errors.email = 'Enter a valid reply address.';
   }
   if (!message || message.length > 3000) errors.message = 'Enter a message of up to 3,000 characters.';
@@ -88,6 +92,32 @@ test('invalid fields and a missing request key never reach the provider', async 
   assert.deepEqual(Object.keys(result.errors), ['name', 'email', 'message']);
   assert.equal((await submitEnquiry(valid, { mailer })).state, 'invalid');
   assert.equal(mailer.attempts.length, 0);
+});
+
+test('missing or malformed request bodies return a form error', async () => {
+  const mailer = recordingMailer();
+  const key = randomUUID();
+  for (const fields of [undefined, null, [], 42, 'not an enquiry']) {
+    assert.deepEqual(await submitEnquiry(fields, { key, mailer }), {
+      state: 'invalid',
+      errors: { form: 'Send the enquiry fields together.' },
+    });
+  }
+  assert.equal(mailer.attempts.length, 0);
+});
+
+test('field length limits accept the boundary and reject oversized values', async () => {
+  const mailer = recordingMailer();
+  const key = randomUUID();
+  const domain = ['a'.repeat(63), 'b'.repeat(63), 'c'.repeat(56), 'test'].join('.');
+  const boundary = { name: 'A'.repeat(100), email: 'a'.repeat(64) + '@' + domain, message: 'A'.repeat(3000) };
+  assert.equal(boundary.email.length, 254);
+  assert.equal((await submitEnquiry(boundary, { key, mailer })).state, 'accepted');
+  const oversized = { name: boundary.name + 'Z', email: boundary.email + 'z', message: boundary.message + 'Z' };
+  const result = await submitEnquiry(oversized, { key: randomUUID(), mailer });
+  assert.equal(result.state, 'invalid');
+  assert.deepEqual(Object.keys(result.errors), ['name', 'email', 'message']);
+  assert.equal(mailer.attempts.length, 1);
 });
 
 test('a honeypot or a rate-limit decision prevents the mail call', async () => {
