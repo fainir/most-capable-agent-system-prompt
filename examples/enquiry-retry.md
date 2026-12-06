@@ -30,6 +30,20 @@ If your site sets `form-action 'self'`, add `https://api.web3forms.com` to the c
 
 For errors that need to preserve the fields on the same page, use a same-origin POST with a delivery service approved for server requests. Serve the error with the entered values safely rendered, return `Cache-Control: no-store` on responses, and redirect only after the provider confirms acceptance. Web3Forms requires an active paid subscription and an IP on its server safelist for that path. Check your actual provider record or test inbox for delivery. [Web3Forms server requirements](https://docs.web3forms.com/getting-started/troubleshooting#403-this-method-is-not-allowed).
 
+## Check an email-only form
+
+If your site sends the enquiry to a staff inbox without keeping an application record, run six checks with a recording mail provider. This exercise uses Node.js 20 or later and fictional addresses. It makes no network calls. [Email-only example](email-only-enquiry.mjs).
+
+```sh
+node --test examples/email-only-enquiry.mjs
+```
+
+The checks cover field errors, honeypot and rate-limit decisions, and valid entries with a configured sender and a fixed staff inbox. The visitor's address goes in Reply-To. They also cover provider failure, a lost acknowledgement followed by a retry and an edit under an already accepted key. Keep your rate-limit counters separate from the enquiry. Exclude contact details and message bodies from logs.
+
+Retain the same form values and request key on an uncertain result. Retry the identical message within Resend's 24-hour idempotency window. Use a new key when the visitor intentionally sends a changed enquiry. After the window expires, check the provider or staff inbox before resending. Show a confirmation when the provider accepts the request. Check actual delivery in the test inbox. [Resend retry behaviour](https://resend.com/docs/dashboard/emails/idempotency-keys).
+
+Place the WhatsApp link outside the form so it works when the form is invalid or the email provider is unavailable. For a wiring check, use `https://wa.me/12025550114?text=Hello%2C%20I%27d%20like%20to%20ask%20a%20question.` with the example number. Confirm the link contains the expected digits and generic greeting. In a test using a number you control, check that the greeting opens without submitting the form. [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934/).
+
 ## Try the workflow in a browser
 
 Open the sample, run the fictional enquiry and choose Replay. Check that you still see one record and one reply draft awaiting approval. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry).

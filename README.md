@@ -161,7 +161,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
 
-If your enquiry form can time out, try a local check for duplicate submissions and uncertain delivery. [Run the enquiry retry exercise](examples/enquiry-retry.md).
+If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md).
 
 ## What to expect
 
