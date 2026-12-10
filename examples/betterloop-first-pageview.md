@@ -46,6 +46,24 @@ Run the same Python command above and open `http://127.0.0.1:8765/betterloop-pag
 
 </details>
 
+## Check consent and registration exclusion locally
+
+Use the SDK from its published archive with a collector that runs on your computer. You need Node.js and the download tools below. This exercise needs no Betterloop account or real write key.
+
+1. Save the [raw preflight script](https://raw.githubusercontent.com/fainir/most-capable-agent-system-prompt/main/examples/betterloop-consent-preflight.mjs) as `betterloop-consent-preflight.mjs`. Run these commands in that folder.
+
+   ```sh
+   curl --fail --location https://betterloopai.com/sdk/betterloop-sdk-0.1.1.tgz --output betterloop-sdk-0.1.1.tgz
+   tar -xzf betterloop-sdk-0.1.1.tgz package/dist/betterloop.esm.js
+   node betterloop-consent-preflight.mjs package/dist/betterloop.esm.js
+   ```
+
+2. Open the artwork URL shown in the terminal. With the browser’s Network panel open, test the intent before accepting and after declining. The preview should request neither the SDK nor the collector.
+3. Accept analytics, then test the artwork email intent once. Wait a few seconds for the SDK batch. The terminal should show a pageview and one `artwork_email_intent /artwork`. The event means an attempt to start an email.
+4. Withdraw consent and try again. There should be no new intent. Open the separate registration control. It should request neither the SDK nor the collector.
+
+Stop the local server with Ctrl+C. For a separate development trial that records a real event in your own project, use [the development setup](https://betterloopai.com/docs/install#development-evaluation) and an exact origin and path. Keep registration on a page without the loader.
+
 ## Count pageviews from a Vite bundle
 
 Use the app's own bundle to count one view of its configured base path per opted-in load. The example uses the browser's `fetch` and a Free Betterloop project.
