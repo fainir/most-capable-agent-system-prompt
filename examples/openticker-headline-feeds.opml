@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>OpenTicker headline import fixture</title>
+  </head>
+  <body>
+    <outline text="Business &amp; world">
+      <outline type="rss" text="BBC News" xmlUrl="https://feeds.bbci.co.uk/news/rss.xml"/>
+      <outline type="rss" text="Semiconductor earnings" xmlUrl="https://news.google.com/rss/search?q=semiconductor+earnings+when:24h&amp;hl=en-US&amp;gl=US&amp;ceid=US:en"/>
+    </outline>
+    <outline type="rss" text="MyFeed Business" xmlUrl="https://myfeed.space/business/rss.xml" htmlUrl="https://myfeed.space/business"/>
+  </body>
+</opml>
