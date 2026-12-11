@@ -31,3 +31,18 @@ Use the two sample links in a fresh guest library to check what happens when one
 2. Open the card’s three-dot menu, **Options for First bookmark**, and choose **Archive**. Clear or close search, then open **Archive** from the navigation menu. On a phone, open **Menu** to find it.
 3. The sample bookmark can be restored here. To remove it permanently, open its options and choose **Delete forever**. Click **Delete forever** in the confirmation dialog only if it names **First bookmark**.
 4. Reload, then open **Archive** again and check that **First bookmark** is gone. Open **All saved** to verify that **Second bookmark** is still in the library.
+
+## Check localized bookmark folders
+
+These two synthetic HTML files match folder markers used by Chrome and Firefox. They use translated browser container names and contain only fictional bookmarks.
+
+| Input | Folders that hold links, in order | Loose links |
+| --- | --- | ---: |
+| [Chrome-shaped HTML](browser-bookmark-chrome-folders.html) | `Guides & labs` and `Guides & labs / Reference` | 1 |
+| [Firefox-shaped HTML](browser-bookmark-firefox-folders.html) | `Équipe & recherche / Sources` | 1 |
+
+Chrome writes `PERSONAL_TOOLBAR_FOLDER` on its bookmarks bar. Firefox writes that marker for its toolbar and `UNFILED_BOOKMARKS_FOLDER` for its unfiled root. Both formats use a heading followed by a nested `DL` to hold a folder’s children. The Chrome sample has two bookmarks named **Setup** with different URLs. The Firefox sample has an accented folder name and a description after the bookmark. [Chromium writer](https://chromium.googlesource.com/chromium/src/+/HEAD/chrome/browser/bookmarks/bookmark_html_writer.cc) · [Firefox writer](https://searchfox.org/firefox-main/source/toolkit/components/places/BookmarkHTMLUtils.sys.mjs).
+
+Try either file in the [KeepFinding guest preview](https://keepfind.ing/?import=1&utm_source=github&utm_medium=issue&utm_campaign=sisu_bookmark_folders). The Chrome file previews **3 links** with **Guides & labs** as the proposed list. The Firefox file previews **2 links** with **Équipe & recherche** as the proposed list. You can check both without saving a bookmark. KeepFinding uses the top-level user folder for the list and nested folder names for topics. The loose bookmark in each file has no proposed list.
+
+For a browser’s outgoing HTML round trip, create the same small tree in a test profile in Chrome and Firefox and export both files. Import them into the browser under test, export again, then open its exported file in clean Chrome and Firefox profiles. Compare the user-created folder paths, link titles, URLs and order inside each browser’s import container. [Chrome HTML import](https://support.google.com/chrome/answer/96816?hl=en) · [Firefox HTML import](https://support.mozilla.org/en-US/kb/import-bookmarks-html-file).
