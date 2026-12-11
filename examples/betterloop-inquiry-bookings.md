@@ -66,3 +66,34 @@ Use the first committed acceptance and booking confirmation in your app. Keep re
 For the booking rate, join to the same group of inquiries in your own records. Choose the follow-up period before measuring and let it finish before comparing cohorts.
 
 I build Betterloop. Its Free plan can verify the two names in a separate test project. Analytics shows received event totals for the last seven days. Use synthetic records in an approved staging property. [Custom event setup guide](https://betterloopai.com/docs/analytics?utm_source=github&utm_medium=readme&utm_campaign=agent_inquiry_bookings#custom-event-counts).
+
+## Keep campaign tags beside the inquiry
+
+Use four nullable CRM fields for `utm_source`, `utm_medium`, `utm_campaign` and `utm_content`. This [record builder](betterloop-enquiry-attribution.mjs) accepts `organic_social` tags from your approved post list. It preserves up to 3,000 Unicode code points after trimming. Browsers may count emoji as two units for `maxlength`. Keep your form limit and handle a `RangeError` as a validation error before inserting a row.
+
+Download the example and its [test file](betterloop-enquiry-attribution.test.mjs) into one directory and run:
+
+```sh
+node --test betterloop-enquiry-attribution.test.mjs
+```
+
+Call `buildEnquiryRecord` with the form fields, current query string, approved campaign and a `Map` from content slug to source. Set `attributionApproved` from your policy for retaining those fields. Insert the returned record through your existing inquiry handler. Count saved records by client type. Count a prefilled email link click as intent until the inbox or CRM confirms receipt.
+
+To capture a landing-page touch, run the same builder with empty form fields and your configured `options`.
+
+```js
+const options = {
+  campaign: "enquiry-pilot",
+  postSources: new Map([["institutional-intro", "linkedin"]]),
+  attributionApproved, // Your site's storage decision.
+};
+const { message, ...touch } = buildEnquiryRecord({}, {
+  ...options,
+  search: window.location.search,
+});
+// Store touch as one set only when it has an approved utm_source.
+```
+
+Pass that saved set as `previous` on the Apply page. A partial or repeated current tag set drops attribution for that submission. If your earlier tracker merged tags across visits, start a fresh storage key for validated touches.
+
+After a confirmed save with separate analytics opt-in, send `sme_enquiry_saved` for a business row or `inst_enquiry_saved` for an institutional row. Keep individual rows in the CRM. Keep form details and tags out of the analytics event. [Verify the saved event in Betterloop](https://betterloopai.com/docs/analytics?utm_source=github&utm_medium=readme&utm_campaign=agent_enquiry_attribution#custom-event-counts).
