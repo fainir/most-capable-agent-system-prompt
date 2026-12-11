@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website scan measurement preview</title>
+  <style>
+    body { margin: 24px auto; padding: 0 16px; max-width: 42rem; font: 1rem/1.5 system-ui, sans-serif; }
+    button, input { box-sizing: border-box; min-height: 44px; margin: 0.25rem 0; font: inherit; }
+    input { display: block; width: 100%; }
+    #events { padding: 0.75rem; background: #f0f1f2; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Website scan measurement preview</h1>
+    <p>This local preview simulates a scan and shows the events in this page.</p>
+    <button type="button" id="allow">Allow analytics</button>
+    <button type="button" id="decline">Decline analytics</button>
+    <form>
+      <label for="input">Synthetic URL</label>
+      <input id="input" type="url" required value="https://example.invalid/a?private=example">
+      <button id="start">Start simulated scan</button>
+    </form>
+    <button type="button" id="complete" disabled>Show valid result</button>
+    <button type="button" id="fail" disabled>Show failed scan</button>
+    <p id="status" role="status">Ready</p>
+    <h2>Recorded events</h2>
+    <pre id="events">[]</pre>
+  </main>
+  <script type="module">
+    import { createScanMetrics } from "./website-scan-measurement.mjs";
+    const events = [];
+    const eventOutput = document.querySelector("#events");
+    const metrics = createScanMetrics((event) => {
+      events.push(event);
+      eventOutput.textContent = JSON.stringify(events, null, 2);
+    });
+    const start = document.querySelector("#start");
+    const complete = document.querySelector("#complete");
+    const fail = document.querySelector("#fail");
+    const status = document.querySelector("#status");
+    let finish;
+
+    document.querySelector("#allow").onclick = () => metrics.setAllowed(true);
+    document.querySelector("#decline").onclick = () => metrics.setAllowed(false);
+    document.querySelector("form").onsubmit = (event) => {
+      event.preventDefault();
+      if (finish) return;
+      finish = metrics.start();
+      status.textContent = "Simulation pending";
+      start.disabled = true;
+      complete.disabled = fail.disabled = false;
+    };
+
+    function settle(outcome, message) {
+      if (!finish) return;
+      finish(outcome);
+      finish = undefined;
+      status.textContent = message;
+      start.disabled = false;
+      complete.disabled = fail.disabled = true;
+      start.focus();
+    }
+
+    complete.onclick = () => settle("completed", "Valid result: no signal found");
+    fail.onclick = () => settle("unavailable", "Simulated scan failure");
+  </script>
+</body>
+</html>
