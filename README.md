@@ -185,6 +185,8 @@ A small services team spending 10 hours a week on lead follow-up can capture enq
 
 If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. The exercises cover both a saved enquiry and an email-only form. [Run the enquiry retry exercises](examples/enquiry-retry.md). Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
 
+[Try a named consulting enquiry](examples/consulting-enquiry.md). Follow an offer into the form, check that retry preserves one receipt, and verify that a paused intake refuses new entries.
+
 ## What to expect
 
 - **It is long.** About 2,950 lines, 16,800 words, and 111,000 characters: roughly 23,000 tokens with OpenAI's tokenizers (measured with `tiktoken`), and other tokenizers, such as Claude's, may count more. That fits easily in a modern context window, but as a system prompt or instructions file it is sent with every request (prompt caching helps).
