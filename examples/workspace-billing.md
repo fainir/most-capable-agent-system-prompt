@@ -10,7 +10,7 @@ Use Python 3. Run from this repository’s root.
 python3 -I examples/workspace-billing.py
 ~~~
 
-The [fixture](workspace-billing.py) uses fictional, already reconciled billing facts and rejects invalid times, intervals and environment flags. The proposed policy keeps access through the funded period unless an earlier approved end takes effect. It uses a start that is inclusive and an end that is exclusive.
+The [fixture](workspace-billing.py) uses fictional, already reconciled billing facts. Every term states its environment explicitly. The fixture rejects invalid records, times and intervals. The proposed policy keeps access through the funded period unless an earlier approved end takes effect. It uses a start that is inclusive and an end that is exclusive.
 
 | Scenario | Workspace result |
 | --- | --- |

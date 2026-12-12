@@ -7,7 +7,7 @@ from dataclasses import dataclass
 class PaidTerm:
     starts_at: int
     paid_through: int
-    live: bool = True
+    live: bool
 
     def __post_init__(self):
         if type(self.starts_at) is not int or type(self.paid_through) is not int:
@@ -20,6 +20,8 @@ class PaidTerm:
 
 def has_paid_access(term, at, *, access_ends_at=None):
     """Read the current paid term and any earlier end set by the billing policy."""
+    if term is not None and not isinstance(term, PaidTerm):
+        raise ValueError("Expected a reconciled paid term")
     if type(at) is not int or (access_ends_at is not None and type(access_ends_at) is not int):
         raise ValueError("Access timestamps must be integers")
     if term is None or not term.live:
@@ -31,18 +33,18 @@ def has_paid_access(term, at, *, access_ends_at=None):
     return term.starts_at <= at < end
 
 
-def check_rejection(label, evaluate):
+def check_rejection(label, evaluate, expected_error=ValueError):
     try:
         evaluate()
-    except ValueError:
+    except expected_error:
         print(f"PASS {label}")
     else:
         raise AssertionError(label)
 
 
 def main():
-    first_term = PaidTerm(100, 200)
-    renewed_term = PaidTerm(200, 300)
+    first_term = PaidTerm(100, 200, live=True)
+    renewed_term = PaidTerm(200, 300, live=True)
     test_term = PaidTerm(100, 200, live=False)
 
     cases = [
@@ -63,9 +65,11 @@ def main():
         assert actual == expected, (label, actual, expected)
         print(f"PASS {label} ({'paid access' if actual else 'no paid access'})")
 
-    check_rejection("missing environment rejected", lambda: PaidTerm(100, 200, live=None))
-    check_rejection("invalid term timestamp rejected", lambda: PaidTerm(None, 200))
-    check_rejection("reversed term rejected", lambda: PaidTerm(200, 100))
+    check_rejection("missing environment rejected", lambda: PaidTerm(100, 200), TypeError)
+    check_rejection("invalid environment rejected", lambda: PaidTerm(100, 200, live=None))
+    check_rejection("invalid term timestamp rejected", lambda: PaidTerm(None, 200, live=True))
+    check_rejection("reversed term rejected", lambda: PaidTerm(200, 100, live=True))
+    check_rejection("unrecognized billing record rejected", lambda: has_paid_access({}, 150))
     check_rejection("invalid access end rejected", lambda: has_paid_access(first_term, 150, access_ends_at=[]))
 
 
