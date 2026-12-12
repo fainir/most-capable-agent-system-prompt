@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <title>Stepped enquiry prototype</title>
+  <style>
+    body { margin: 0; background: #edf3ef; color: #172520; font: 1rem/1.5 system-ui, sans-serif }
+    main { width: min(34rem, calc(100% - 2rem)); margin: 2rem auto }
+    nav, .actions { display: flex; flex-wrap: wrap; gap: .75rem }
+    nav a { align-content: center; min-height: 44px; color: #18553b }
+    [aria-current] { font-weight: 700 }
+    form, #receipt { background: #fff; border: 1px solid #92aca0; border-radius: .75rem; padding: 1rem }
+    fieldset { border: 0; min-width: 0; padding: 0; margin: 0 }
+    legend { font-size: 1.25rem; font-weight: 700; margin-bottom: .75rem }
+    p { margin: .5rem 0 1rem }
+    #position { font-weight: 600 }
+    label { display: block; padding: .35rem 0 }
+    .choice { display: flex; gap: .5rem; align-items: center; min-height: 44px; padding: 0 }
+    input, textarea, button { font: inherit }
+    input[type=text], input[type=email], textarea { box-sizing: border-box; width: 100%; padding: .65rem; border: 1px solid #60786c; border-radius: .35rem }
+    textarea { resize: vertical }
+    .actions { margin-top: 1rem }
+    button { min-height: 44px; padding: .5rem 1rem; border: 1px solid #18553b; border-radius: .4rem; cursor: pointer }
+    button[type=submit] { background: #18553b; color: white }
+    button[type=button] { background: white; color: #18553b }
+    :focus-visible { outline: 3px solid #815104; outline-offset: 3px }
+    #error { color: #9a2520 }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Demo flows">
+      <a id="waitlist-link" href="?flow=waitlist">Waitlist</a>
+      <a id="contact-link" href="?flow=contact">Contact</a>
+    </nav>
+    <h1>Stepped enquiry prototype</h1>
+    <p>Try this locally with fictional details. The receipt is simulated.</p>
+    <noscript><p>Enable JavaScript to use the prototype.</p></noscript>
+    <form hidden autocomplete="off">
+      <p id="position" aria-live="polite"></p>
+      <fieldset data-step>
+        <legend><span tabindex="-1" id="category-title"></span></legend>
+        <div id="category-options"></div>
+      </fieldset>
+      <fieldset data-step>
+        <legend><span tabindex="-1" id="need-title"></span></legend>
+        <div id="need-options"></div>
+      </fieldset>
+      <fieldset data-step>
+        <legend><span tabindex="-1" id="reply-title"></span></legend>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required maxlength="120">
+        <label for="email">Email for the reply</label>
+        <input id="email" name="email" type="email" required maxlength="254" placeholder="name@example.test">
+        <label class="choice"><input type="checkbox" name="privacy" required> I have read the demo privacy notice.</label>
+        <p id="privacy-notice">This demo keeps category choices in this tab. Reply details and messages stay in the form until cleared.</p>
+        <label class="choice"><input type="checkbox" name="marketing"> I also want product updates.</label>
+      </fieldset>
+      <p id="error" role="alert" hidden>Could not record this demo receipt. Your answers are still here. Try again.</p>
+      <div class="actions">
+        <button id="back" type="button" hidden>Back</button>
+        <button id="forward" type="submit">Continue</button>
+      </div>
+    </form>
+    <p id="receipt" role="status" tabindex="-1" hidden></p>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const flow = query.get("flow") === "contact" ? "contact" : "waitlist";
+    const waitlist = flow === "waitlist";
+    const categories = waitlist
+      ? ["Property owner", "Head tenant", "Renter", "Property manager"]
+      : ["Product question", "Set-up help", "Something else"];
+    const needs = ["Rent follow-up", "Deposit questions", "Shared agreements", "Finding a housemate"];
+    const stages = ["category", "need", "reply"];
+    const key = "stepped-enquiry-v1:" + flow;
+    const form = document.querySelector("form");
+    const fields = [...form.querySelectorAll("[data-step]")];
+    const back = document.querySelector("#back");
+    const forward = document.querySelector("#forward");
+    const error = document.querySelector("#error");
+    const receipt = document.querySelector("#receipt");
+    const recorded = new Set();
+    let step = 0;
+    let retry = query.get("retry") === "1";
+
+    function loadChoices() {
+      try { return JSON.parse(sessionStorage.getItem(key)) || {}; }
+      catch { return {}; }
+    }
+
+    const stored = loadChoices();
+    const choices = {
+      category: categories.includes(stored.category) ? stored.category : "",
+      need: waitlist && needs.includes(stored.need) ? stored.need : "",
+    };
+
+    function storeChoices() {
+      const resume = waitlist ? step : Math.min(step, 1);
+      try { sessionStorage.setItem(key, JSON.stringify({ ...choices, resume })); } catch {}
+    }
+
+    function measure(event) {
+      const stage = stages[step];
+      const id = event + ":" + stage;
+      if (recorded.has(id)) return;
+      recorded.add(id);
+      document.dispatchEvent(new CustomEvent("prototype-step", { detail: { event, flow, stage } }));
+    }
+
+    function radios(target, name, options) {
+      for (const option of options) {
+        const label = document.createElement("label");
+        label.className = "choice";
+        const input = document.createElement("input");
+        Object.assign(input, { type: "radio", name, value: option, required: true, checked: choices[name] === option });
+        input.addEventListener("change", () => {
+          choices[name] = option;
+          storeChoices();
+        });
+        label.append(input, option);
+        target.append(label);
+      }
+    }
+
+    function show(index, focus = true) {
+      step = index;
+      fields.forEach((field, i) => { field.hidden = i !== step; field.disabled = i !== step; });
+      document.querySelector("#position").textContent = "Step " + (step + 1) + " of " + fields.length;
+      back.hidden = step === 0;
+      error.hidden = true;
+      forward.textContent = step < 2 ? "Continue" : waitlist ? "Request the invite" : "Send the enquiry";
+      if (choices.category) storeChoices();
+      measure("viewed");
+      if (focus) fields[step].querySelector("legend span").focus();
+    }
+
+    document.querySelector("#" + flow + "-link").setAttribute("aria-current", "page");
+    document.querySelector("#category-title").textContent = waitlist ? "Which best describes you?" : "What can we help with?";
+    document.querySelector("#need-title").textContent = waitlist ? "What would help most?" : "Tell us what you need";
+    document.querySelector("#reply-title").textContent = waitlist ? "Where should we send the invite?" : "Where should we send the reply?";
+    radios(document.querySelector("#category-options"), "category", categories);
+    const needOptions = document.querySelector("#need-options");
+    if (waitlist) {
+      radios(needOptions, "need", needs);
+    } else {
+      const messageLabel = document.createElement("label");
+      messageLabel.htmlFor = "message";
+      messageLabel.textContent = "Message";
+      const message = document.createElement("textarea");
+      Object.assign(message, { name: "message", id: "message", required: true, rows: 4, maxLength: 3000 });
+      needOptions.append(messageLabel, message);
+    }
+
+    back.addEventListener("click", () => show(step - 1));
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (form.hidden) return;
+      const requiredText = fields[step].querySelector("input[type=text][required], textarea[required]");
+      if (requiredText && !requiredText.value.trim()) {
+        requiredText.setCustomValidity("Enter a " + requiredText.name + " before continuing.");
+        requiredText.addEventListener("input", () => requiredText.setCustomValidity(""), { once: true });
+        requiredText.reportValidity();
+        return;
+      }
+      if (step < 2) {
+        measure("completed");
+        show(step + 1);
+        return;
+      }
+      if (retry) {
+        retry = false;
+        error.hidden = false;
+        return;
+      }
+      measure("completed");
+      measure("accepted");
+      try { sessionStorage.removeItem(key); } catch {}
+      form.reset();
+      form.hidden = true;
+      receipt.textContent = waitlist ? "Demo invite request recorded." : "Demo enquiry recorded.";
+      receipt.hidden = false;
+      receipt.focus();
+    });
+    form.hidden = false;
+    const canResume = choices.category && (stored.resume === 1 || stored.resume === 2);
+    const resume = canResume ? (waitlist && choices.need && stored.resume === 2 ? 2 : 1) : 0;
+    show(resume, false);
+  </script>
+</body>
+</html>
