@@ -126,6 +126,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
 
+[Build a cited Markdown wiki with Plainer](https://github.com/fainir/plainer-code/blob/main/plugins/plainer-files/skills/plainer-static-wiki/SKILL.md#try-the-fictional-case). Use two fictional source notes to check that the compiled page cites both the current and the earlier opening rule.
+
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note. For a board-shaped example, [import a fictional board snapshot and check that a fresh client read sees a later edit](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Compare social posts by landing visits and WhatsApp opens](examples/betterloop-social-post-counts.md). Try three tagged links and verify the two event counts before reading a weekly report.
