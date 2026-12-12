@@ -128,7 +128,7 @@ Use pageview totals for this example. Each load sends a fresh ID and the code ke
 
 Use this temporary page in a static Astro site to send one test visit from a specific deployment. The page waits for a click before sending the visit.
 
-1. Open **Setup** in a [Free Betterloop project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_first_pageview) and copy its public project write key. If the project uses **Settings → Allowed origins**, add your exact HTTPS origin.
+1. Open **Setup** in a [Free Betterloop project](https://betterloopai.com/signup?from=astro-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_first_pageview) and copy its public project write key. If the project uses **Settings → Allowed origins**, add your exact HTTPS origin.
 2. Set `PUBLIC_BETTERLOOP_CHECK=true`, `PUBLIC_BETTERLOOP_ORIGIN` to that origin without a trailing slash, and `PUBLIC_BETTERLOOP_WRITE_KEY` to your public `bl_` or `fp_` write key in the test deployment’s build environment. Leave `PUBLIC_BETTERLOOP_CHECK` unset in other builds.
 3. Save this as `src/pages/betterloop-check.astro`. Build and deploy to the configured origin.
 
@@ -210,7 +210,7 @@ The example sends the public write key, origin, pathname, time and a fresh ID. I
 
 Use your shared layout to verify the real landing and docs pages in a production build. The Betterloop SDK is bundled with your site's JavaScript. With the integration below, the pages send zero requests to Betterloop when analytics is declined or Global Privacy Control (GPC) is on at page load. While running, the SDK can send pageview, interaction, error and performance events.
 
-1. Create a [Free monitoring project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_analytics_privacy) for your test deployment. Set `PUBLIC_BETTERLOOP_WRITE_KEY` to the project's public write key and `PUBLIC_BETTERLOOP_ORIGIN` to the exact deployed origin, with no path or trailing slash. Add that origin under **Allowed origins** if you restrict them.
+1. Create a [Free monitoring project](https://betterloopai.com/signup?from=astro-monitoring&utm_source=github&utm_medium=example&utm_campaign=astro_analytics_privacy) for your test deployment. Set `PUBLIC_BETTERLOOP_WRITE_KEY` to the project's public write key and `PUBLIC_BETTERLOOP_ORIGIN` to the exact deployed origin, with no path or trailing slash. Add that origin under **Allowed origins** if you restrict them.
 2. Install the SDK from the [versioned Betterloop archive](https://betterloopai.com/docs/install#npm).
 
    ```sh
