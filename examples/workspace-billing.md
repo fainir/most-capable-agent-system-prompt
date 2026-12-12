@@ -10,7 +10,7 @@ Use Python 3. Run from this repository’s root.
 python3 -I examples/workspace-billing.py
 ~~~
 
-The [fixture](workspace-billing.py) uses fictional, already reconciled billing facts. Time is represented by integers. The proposed policy keeps access through the funded period unless an earlier approved end takes effect. It uses a start that is inclusive and an end that is exclusive.
+The [fixture](workspace-billing.py) uses fictional, already reconciled billing facts and rejects invalid times, intervals and environment flags. The proposed policy keeps access through the funded period unless an earlier approved end takes effect. It uses a start that is inclusive and an end that is exclusive.
 
 | Scenario | Workspace result |
 | --- | --- |
@@ -22,7 +22,7 @@ The [fixture](workspace-billing.py) uses fictional, already reconciled billing f
 
 ## Rehearse the rollout in staging
 
-Use the verified customer and subscription records for the workspace. Keep the current paid period available until a future term starts. An owner can open hosted checkout and the portal from the workspace. Use an owner and a regular member of a fictional workspace to check the intended controls.
+Use the verified customer and subscription records for the workspace. Keep the current paid period available until a future term starts. In a fictional staging workspace, confirm that the owner can open hosted checkout and the billing portal. Check that the server denies both actions for a regular member.
 
 Stripe can deliver notifications more than once and out of order. In staging, repeat a legitimate delivery and deliver an older notification after a newer one. Confirm that reconciliation reads the current billing records and leaves the same paid term. Check the browser’s status after an unfinished checkout and again after a successful test-mode renewal. The local fixture checks access decisions from reconciled facts. The staging exercise covers provider delivery and portal behavior. [Stripe event delivery](https://docs.stripe.com/webhooks#event-delivery-behaviors) · [Stripe subscription lifecycle](https://docs.stripe.com/billing/subscriptions/webhooks#track-active-subscriptions).
 
