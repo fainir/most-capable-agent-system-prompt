@@ -45,7 +45,7 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 **Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the ready-to-copy test page in your Free project.
 
-For several client sites, Betterloop Pro gives you daily insight runs across up to five projects for $19 a month plus applicable tax. [See Pro pricing and how to start](https://betterloopai.com/pricing/from-readme).
+[Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
 [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
