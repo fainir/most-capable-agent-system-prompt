@@ -1,0 +1,52 @@
+:root {
+  color-scheme: light;
+  --canvas: #f8f7f2;
+  --paper: #fff;
+  --ink: #172724;
+  --muted: #4c5d56;
+  --accent: #135c48;
+  --rule: #c7d3cb;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+.frame { width: min(100% - 2rem, 58rem); margin-inline: auto; }
+header {
+  min-height: 4.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 .8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.preview, .note { color: var(--muted); font-size: .9rem; }
+nav, .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+nav a, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+[aria-current="page"] { font-weight: 700; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: 1rem; padding: .5rem; background: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+main { padding-block: 2rem 3rem; }
+.intro { max-width: 42rem; padding-block: .75rem 2rem; }
+h1, h2, h3 { margin: 0; line-height: 1.13; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 7vw, 4.5rem); letter-spacing: -.04em; }
+h2 { font-size: clamp(1.35rem, 4vw, 1.8rem); }
+h3 { font-size: 1rem; }
+p { margin: .7rem 0 0; }
+.intro p { max-width: 36rem; font-size: 1.16rem; color: var(--muted); }
+.primary { display: inline-flex; min-height: 46px; align-items: center; padding: .65rem 1rem; margin-top: 1.25rem; background: var(--accent); color: white; border-radius: .35rem; text-decoration: none; font-weight: 700; }
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0; list-style: none; margin: 1rem 0 1.8rem; }
+.features li, .contact { padding: 1rem; background: var(--paper); border: 1px solid var(--rule); border-radius: .5rem; }
+.features p { color: var(--muted); }
+.links { padding: 0; list-style: none; margin: .4rem 0 1.4rem; }
+.contact { scroll-margin-top: 1rem; }
+.contact a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact .note { margin-top: 0; }
+@media (max-width: 38rem) {
+  main { padding-top: 1rem; }
+  .features { grid-template-columns: 1fr; gap: .5rem; }
+}
