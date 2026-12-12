@@ -114,6 +114,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
 
+[Check a weekly session report](examples/weekly-session-report.md). Run a fictional week of room starts, joins, recorded stays, and returning members before adding a dashboard.
+
 [Check a password verifier with a coding agent](examples/password-verification.md). Run three fictional cases and prove the test fails when the verifier accepts every input.
 
 [Test whether an assistant can undo its own edit](examples/plainer-assistant-undo.md). Save a manual note, let the assistant create a second one, and check what survives Undo.
