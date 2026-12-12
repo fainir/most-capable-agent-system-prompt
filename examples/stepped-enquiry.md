@@ -27,4 +27,16 @@ Start with category progress in the current tab. If the team decides to retain d
 
 For the comparison, keep the same definition of accepted submission in both versions. Use the existing Umami setup to count first views, completed steps and accepted receipts separately by form and variant. Define abandonment as a start without an accepted receipt after the same time window in each version. Keep contact fields, messages and draft IDs out of analytics payloads.
 
-The prototype tests navigation, draft recovery, consent and receipt states. Adapter verification on the team's staging copy should use its real request ID, Turnstile, attribution and acknowledgement behavior. Use the before-and-after comparison to judge conversion after release. [LeaseMate request](https://github.com/singleton-sd/leasemate-marketing/issues/38).
+## Staging checks
+
+Run the adapter against a disposable intake receiver with fictional details before switching the public form.
+
+| Try this in staging | Expected result |
+|---|---|
+| Select a role or topic, reload before Continue, then take the next step. | The selected option returns at the same step. The completion event starts when Continue succeeds. |
+| Fill the reply fields and submit with the privacy acknowledgement unchecked. | The form keeps the values and the receiver gets zero requests. |
+| Submit the invite or enquiry with acknowledgement and a valid Turnstile token. Leave product updates unchecked. | The receiver saves one request with the current consent text version, matching attribution, and marketing opt-in false. One acceptance event follows the stored receipt. |
+| Have the receiver accept the request while the response is lost. Retry with the same answers and a fresh Turnstile token. | The submitted request ID stays the same. The receiver has one saved row and the form confirms the result after the retry. |
+| Complete a tagged path and compare intake data with the stage events. | The intake keeps its approved attribution. The stage events carry the variant, form and fixed step names without contact text. |
+
+Use the same collection window and the same definition of acceptance for both variants. [LeaseMate request](https://github.com/singleton-sd/leasemate-marketing/issues/38).
