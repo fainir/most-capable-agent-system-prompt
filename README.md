@@ -122,6 +122,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 [Test whether an assistant can undo its own edit](examples/plainer-assistant-undo.md). Save a manual note, let the assistant create a second one, and check what survives Undo.
 
+[Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
+
 [Read a board snapshot from ChatGPT](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt). Import the fictional board into a Plainer account used for testing. Choose **Read files** when connecting, then ask ChatGPT for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
