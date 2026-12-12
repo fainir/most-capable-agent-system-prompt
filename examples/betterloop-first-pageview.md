@@ -64,6 +64,18 @@ Use the SDK from its published archive with a collector that runs on your comput
 
 Stop the local server with Ctrl+C. For a separate development trial that records a real event in your own project, use [the development setup](https://betterloopai.com/docs/install#development-evaluation) and an exact origin and path. Keep registration on a page without the loader.
 
+## Compare SPA pageviews with server requests
+
+A client-side route can render without loading another HTML document. Rehearse the difference with a local server and a browser. The script uses Node.js and a local receiver.
+
+1. Save the [rehearsal script](https://raw.githubusercontent.com/fainir/most-capable-agent-system-prompt/main/examples/betterloop-spa-pageviews.mjs) as `betterloop-spa-pageviews.mjs` and run `node betterloop-spa-pageviews.mjs`. Open the loopback URL printed in the terminal.
+2. On Home, choose **Allow local analytics**. Open **Projects**, open **Blog**, then use the browser’s Back button. Wait for each receipt before continuing. The terminal logs one document request. The page lists `/`, `/projects`, `/blog`, then `/projects` again.
+3. On Projects, choose **Change Projects query**. The pageview list stays at four. Choose **Outside the allowlist** to confirm that its path is also excluded. Choose **Withdraw local analytics** and navigate again. Reloading clears the preview’s state and starts with analytics off.
+
+The rehearsal uses a synthetic key, an allowlist and a session ID held in memory for one document. Its requests go to loopback. It checks Global Privacy Control and Do Not Track before recording a view.
+
+In an actual router, call the reporter after the intended page renders. Handle Back and Forward through `popstate`. If access logs miss useful navigation, try the [hosted route example](https://github.com/Joehl1103/personal-website/issues/63#issuecomment-7631072424) on one authorized staging origin. Open a [Free project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=spa_navigation_pageviews), set the exact allowed origin, and confirm the accepted paths in that project's Analytics.
+
 ## Count pageviews from a Vite bundle
 
 Use the app's own bundle to count one view of its configured base path per opted-in load. The example uses the browser's `fetch` and a Free Betterloop project.
