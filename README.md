@@ -49,6 +49,8 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 [Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
+On WordPress, [set up monitoring after statistics consent](https://betterloopai.com/docs/install?utm_source=github&utm_medium=readme&utm_campaign=wordpress-optin-guide#wordpress). [Open a Free project](https://betterloopai.com/signup/from-wordpress-guide) for the write key and confirm the first pageview in Setup.
+
 **Preview an event landing page.** [Try a static English and Norwegian Bokmål example](examples/bilingual-event-page/README.md) with a demo contact path and existing API links.
 
 **Verify a conversion.** [Check saved contact receipts on three paths](examples/chroma-contact-check.md), [test a booking link with analytics off and after opt-in](examples/betterloop-portfolio-consent.md), [check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, [count first payments for a checkout cohort](examples/checkout-metrics.md), or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
