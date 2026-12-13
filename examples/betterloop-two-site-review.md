@@ -15,6 +15,24 @@ Run the same check on two sites you manage. Use the results to decide what belon
 
 For example, follow a redirect to its final page before interpreting a canonical finding. After a fix, wait 15 minutes for a cached result to expire and compare the new finding against the same address. The free check reads one submitted page at a time.
 
+## GitHub Pages share preview
+
+Motion Commons reported that its `/docs/` page returned 404. After the repair, both published pages return HTTP 200. Each declares its own final URL as the canonical and `og:url`. Both declare the same 1200 × 630 PNG as their first `og:image`. [Original report and repair](https://github.com/RamezHany/motion-commons/issues/638) · [Home](https://ramezhany.github.io/motion-commons/) · [Docs](https://ramezhany.github.io/motion-commons/docs/)
+
+The image works at `/motion-commons/social-preview.png`. The shorter `/social-preview.png` at the domain root returns HTTP 404. Compare the first declared image address with the project’s published base path. [GitHub Pages site paths](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#types-of-github-pages-sites) · [First-image ordering](https://ogp.me/#array)
+
+1. On your published homepage and a nested page, view the page source and compare the final page URL with the canonical and `og:url`.
+2. Open each page’s first `og:image` address. Check the HTTP status, image type and dimensions.
+3. If the path is wrong, build the full image address from the published project base URL, including the trailing slash. Redeploy and repeat the same two checks. [Next.js basePath](https://nextjs.org/docs/pages/api-reference/config/next-config-js/basePath)
+
+To check the example image from a terminal, run:
+
+```sh
+curl -fsS https://ramezhany.github.io/motion-commons/social-preview.png | file -
+```
+
+The expected output includes `PNG image data, 1200 x 630`. You can also [run the free Betterloop report](https://betterloopai.com/check/from-two-site-review) on one page at a time and compare the report after the next deployment.
+
 ## Choose what to monitor
 
 Use **Set up free monitoring for this site** to start with one project. If both sites need daily insights, compare [Betterloop Pro at US$19 a month](https://betterloopai.com/pricing/from-two-site-review), plus any applicable tax. Pro covers up to five projects and 500,000 monthly events. From either site’s report, **Review Pro for multiple sites** carries that site into signup. After signup, you can choose the upgrade in Billing and set up each monitored site in its own project.

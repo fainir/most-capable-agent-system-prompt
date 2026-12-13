@@ -39,6 +39,8 @@ For a weekly recheck of that page, enter your email under **Email me this report
 
 If `/docs` redirects to `/docs/` and `/docs/` is the intended search URL, check the full `/docs` address. If the report flags a canonical redirect, use the final HTTP 200 URL in the canonical tag, sitemap and matching `hreflang` links.
 
+For a GitHub Pages project under a repository path, [verify the share image after deployment](examples/betterloop-two-site-review.md#github-pages-share-preview).
+
 For a bilingual cutover, verify the localized pages and old-host redirects before switching traffic. [Run the Astro cutover fixture](examples/astro-bilingual-cutover.md).
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
