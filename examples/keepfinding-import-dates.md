@@ -32,6 +32,16 @@ Use the two sample links in a fresh guest library to check what happens when one
 3. The sample bookmark can be restored here. To remove it permanently, open its options and choose **Delete forever**. Click **Delete forever** in the confirmation dialog only if it names **First bookmark**.
 4. Reload, then open **Archive** again and check that **First bookmark** is gone. Open **All saved** to verify that **Second bookmark** is still in the library.
 
+### Check bookmarks with the same title
+
+Omux merged its [single-bookmark removal fix](https://github.com/Omnix-hq/omux/pull/122) after a Mac keyboard test confirmed that removing one of two equal titles kept both remaining bookmarks in order.
+
+1. Download the [three-bookmark HTML file](browser-bookmark-same-title-test.html). It contains the three fictional links used in the Omux test.
+2. In a fresh private browser session, open the [KeepFinding bookmarks preview](https://keepfind.ing/?import=1&utm_source=github&utm_medium=readme&utm_campaign=mcasp-omux-same-title) and choose that file.
+3. Confirm that the preview says **3 links · read as browser bookmarks**. In the sample file, the two entries called **Shared title** point to `/shared-first` and `/shared-last`. For this check, stop at the preview.
+
+Use the same preview to check the link count in an export from your own browser before importing.
+
 ## Check localized bookmark folders
 
 These two synthetic HTML files match folder markers used by Chrome and Firefox. They use translated browser container names and contain only fictional bookmarks.
