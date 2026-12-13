@@ -76,6 +76,12 @@ The rehearsal uses a synthetic key, an allowlist and a session ID held in memory
 
 In an actual router, call the reporter after the intended page renders. Handle Back and Forward through `popstate`. If access logs miss useful navigation, try the [hosted route example](https://github.com/Joehl1103/personal-website/issues/63#issuecomment-7631072424) on one authorized staging origin. Open a [Free project](https://betterloopai.com/signup?from=docs-monitoring&utm_source=github&utm_medium=example&utm_campaign=spa_navigation_pageviews), set the exact allowed origin, and confirm the accepted paths in that project's Analytics.
 
+## Verify SvelteKit pageviews after consent
+
+1. Open a [Free SvelteKit project](https://betterloopai.com/signup/from-sveltekit-guide). Copy its public write key from **Setup** and use it with the [SvelteKit consent example](https://betterloopai.com/docs/install#sveltekit). Use a staging site you control and include its exact origin if your project has an origin allowlist.
+2. Start on one monitored path with analytics off and check that the Network panel has zero ingest requests. Allow analytics and wait for an accepted pageview for that path. Navigate to a second monitored path and wait for its pageview, then go Back and confirm one more for the first path. Change only a query value using client-side navigation and check that it adds no pageview.
+3. Withdraw consent, navigate again and verify that no new ingest request is sent. Repeat this check after the next deploy. Use the same project to compare the pageview results.
+
 ## Count pageviews from a Vite bundle
 
 Use the app's own bundle to count one view of its configured base path per opted-in load. The example uses the browser's `fetch` and a Free Betterloop project.

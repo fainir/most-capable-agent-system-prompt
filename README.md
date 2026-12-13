@@ -47,7 +47,7 @@ For AI crawler access, save the public HTML and robots.txt, then verify any craw
 
 [Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
-[Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle) and [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
+[Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle), [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro), and [SvelteKit](examples/betterloop-first-pageview.md#verify-sveltekit-pageviews-after-consent). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
 
 For an analytics setting change, [verify the published tags and test rollback](examples/published-analytics.md).
 
