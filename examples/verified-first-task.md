@@ -54,7 +54,7 @@ If you try it, [report the result in an issue](https://github.com/fainir/most-ca
 
 ## Check the next export
 
-At your next session, start in a fresh folder and save this fictional file as `incoming.csv`.
+On a different day, open a fresh session and save this fictional file as `incoming.csv` in a fresh folder.
 
 ```csv
 task,status
@@ -81,7 +81,8 @@ expected_files = {
     "needs-review.csv": "task,status\nschedule review,\n",
 }
 for name, expected in expected_files.items():
-    if Path(name).read_text(encoding="utf-8") != expected:
+    candidate = Path(name)
+    if not candidate.is_file() or candidate.read_text(encoding="utf-8") != expected:
         raise SystemExit(f"FAIL: check the rows in {name}.")
 print("PASS: two done rows, one review row and the original input.")
 PY
