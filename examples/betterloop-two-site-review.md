@@ -33,6 +33,18 @@ curl -fsS https://ramezhany.github.io/motion-commons/social-preview.png | file -
 
 The expected output includes `PNG image data, 1200 x 630`. You can also [run the free Betterloop report](https://betterloopai.com/check/from-two-site-review) on one page at a time and compare the report after the next deployment.
 
+## React streaming share preview
+
+Save the published HTTP response to check what a link preview service receives. In [this reported streaming case](https://github.com/modelence/modelence/issues/533), the server writes the document head, then streams the React root into the body. The title and Open Graph tags arrive inside that root. The framework needs the route’s sharing values when it writes the head. [Modelence server source](https://github.com/modelence/modelence/blob/7179f00f12dcee41e532232f5a3336533968245f/packages/modelence/src/viteServer.ts#L162-L182) · [React streaming documents](https://react.dev/reference/react-dom/server/renderToPipeableStream#rendering-a-react-tree-as-html-to-a-nodejs-stream)
+
+Set `page_url` to the full address people share, then run the check from the guide repository.
+
+```sh
+curl -fsSL "$page_url" | python3 examples/check-preview-head.py
+```
+
+The first declaration for each of `og:title`, `og:type`, `og:image` and `og:url` needs a value in the response head. Run the check on the affected route and one other route after deploying. Compare their titles and page URLs, then open the first image URL and confirm it returns an image. Repeat with the preview service’s user agent if your server varies the HTML. [Open Graph metadata](https://ogp.me/#metadata)
+
 ## Choose what to monitor
 
 Use **Set up free monitoring for this site** to start with one project. If both sites need daily insights, compare [Betterloop Pro at US$19 a month](https://betterloopai.com/pricing/from-two-site-review), plus any applicable tax. Pro covers up to five projects and 500,000 monthly events. From either site’s report, **Review Pro for multiple sites** carries that site into signup. After signup, you can choose the upgrade in Billing and set up each monitored site in its own project.
