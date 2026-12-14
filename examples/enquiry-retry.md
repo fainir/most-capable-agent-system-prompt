@@ -18,6 +18,18 @@ All five checks should pass.
 - Have the provider accept the message and then time out. Reconciliation finds the receipt and saves the accepted state after one send attempt.
 - Reconcile without a receipt. The delivery stays unknown for review.
 
+## Keep an enquiry through an SMTP outage
+
+Save the enquiry and its notification state in your existing private database before starting SMTP. Retry after a timeout before the server greets you, or after an explicit temporary rejection. If the connection drops after the message was sent and before the final acknowledgement, retain the enquiry and check the mail logs or staff inbox using its stable Message-ID before deciding whether to resend. A 250 response after DATA confirms that the server accepted the message for delivery. Verify inbox delivery separately. [SMTP replies and retries](https://www.rfc-editor.org/rfc/rfc5321.html#section-4.5.4.1) · [SMTP delivery responsibilities](https://www.rfc-editor.org/rfc/rfc5321.html#section-6.1).
+
+Run the [SMTP recovery exercise](smtp-enquiry-recovery.py) with Python 3.10 or newer and SQLite 3.35 or newer. It writes fictional messages to a temporary SQLite file and sends only to a fake SMTP server bound to loopback.
+
+```sh
+python3 -I examples/smtp-enquiry-recovery.py -v
+```
+
+The four checks cover a connection that opens without greeting, recovery with a new database connection, an explicit temporary rejection, a missing acknowledgement after acceptance, and keeping one enquiry on a repeated request. In staging, use a test inbox and confirm staff can find the saved message while notifications are down. When the first attempt never reached SMTP, the same test should show one notification after recovery.
+
 ## Reject blank required text
 
 Native `required` catches an empty input. A name that contains only spaces or a message that contains only line breaks can still pass that check. For a required text input or textarea, use `value.trim() === ''` to decide whether its content is missing. Run the check before constructing the request. Show the field’s error, focus the first invalid control and preserve every answer the visitor entered. [MDN on required fields](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required).
