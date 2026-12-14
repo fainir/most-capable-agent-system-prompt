@@ -28,7 +28,7 @@ Run the [SMTP recovery exercise](smtp-enquiry-recovery.py) with Python 3.10 or n
 python3 -I examples/smtp-enquiry-recovery.py -v
 ```
 
-The four checks cover a connection that opens without greeting, recovery with a new database connection, an explicit temporary rejection, a missing acknowledgement after acceptance, and keeping one enquiry on a repeated request. In staging, use a test inbox and confirm staff can find the saved message while notifications are down. When the first attempt never reached SMTP, the same test should show one notification after recovery.
+The four checks cover a connection that opens without greeting, recovery with a new database connection, a temporary `451` reply after DATA, a missing acknowledgement after acceptance, and keeping one enquiry on a repeated request. In staging, use a test inbox and confirm staff can find the saved message while notifications are down. When the first attempt never reached SMTP, the same test should show one notification after recovery.
 
 ## Reject blank required text
 
