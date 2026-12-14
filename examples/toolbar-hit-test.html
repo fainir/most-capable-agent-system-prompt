@@ -5,14 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Toolbar tap-target example</title>
   <style>
-    :root { color-scheme: light dark; }
-    body { margin: 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+    :root {
+      color-scheme: light dark;
+      --page: #f5f8f6;
+      --surface: #ffffff;
+      --control: #eef4f0;
+      --ink: #1c3026;
+      --border: #658071;
+      --accent: #1c6150;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #121e19;
+        --surface: #1d2d25;
+        --control: #2d4437;
+        --ink: #edf4ee;
+        --border: #a1b6a8;
+        --accent: #a9e5cd;
+      }
+    }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { box-sizing: border-box; max-inline-size: 34rem; margin-inline: auto; padding: 1.5rem 1rem; }
+    h1 { font-size: clamp(1.55rem, 5vw, 2.15rem); line-height: 1.16; margin-block: 0 0.875rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 0.125rem 0.875rem; margin-block: 0.5rem 0.75rem; }
+    nav a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--accent); }
     .toolbar {
+      box-sizing: border-box;
       position: relative;
       display: flex;
       inline-size: min(100%, 30rem);
-      border-block: 1px solid GrayText;
-      padding-block: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem;
+      background: var(--surface);
     }
     .history {
       display: flex;
@@ -21,11 +46,11 @@
     button {
       min-inline-size: 44px;
       min-block-size: 44px;
-      border: 1px solid ButtonBorder;
+      border: 1px solid var(--border);
       border-radius: 0.25rem;
       padding-inline: 0.625rem;
-      background: ButtonFace;
-      color: ButtonText;
+      background: var(--control);
+      color: var(--ink);
       font: inherit;
     }
     .add {
@@ -46,19 +71,24 @@
   </style>
 </head>
 <body>
-  <h1>Which button received the tap?</h1>
-  <p>Set the viewport to 320 CSS pixels wide and tap the center of Redo in each layout.</p>
-  <p><a href="?layout=overlap">Reproduce the overlap</a> · <a href="?layout=fixed">Try the fixed toolbar</a></p>
-  <div class="toolbar" role="group" aria-label="Example toolbar">
-    <div class="history">
-      <button type="button" aria-label="Undo"><span aria-hidden="true">↶</span></button>
-      <button type="button" aria-label="Redo"><span aria-hidden="true">↷</span></button>
+  <main>
+    <h1>Which button received the tap?</h1>
+    <p>Set the viewport to 320 CSS pixels wide and tap the center of Redo in each layout.</p>
+    <nav aria-label="Toolbar layout">
+      <a href="?layout=overlap">Reproduce the overlap</a>
+      <a href="?layout=fixed">Try the fixed toolbar</a>
+    </nav>
+    <div class="toolbar" role="group" aria-label="Example toolbar">
+      <div class="history">
+        <button type="button" aria-label="Undo"><span aria-hidden="true">↶</span></button>
+        <button type="button" aria-label="Redo"><span aria-hidden="true">↷</span></button>
+      </div>
+      <button class="add" type="button" aria-label="Add element">
+        <span aria-hidden="true">+</span><span class="add-label">Add element</span>
+      </button>
     </div>
-    <button class="add" type="button" aria-label="Add element">
-      <span aria-hidden="true">+</span><span class="add-label">Add element</span>
-    </button>
-  </div>
-  <p><output id="result" aria-live="polite">No action yet.</output></p>
+    <p><output id="result" aria-live="polite">No action yet.</output></p>
+  </main>
   <script>
     document.documentElement.dataset.layout = new URLSearchParams(location.search).get("layout") ?? "fixed";
     const result = document.querySelector("#result");

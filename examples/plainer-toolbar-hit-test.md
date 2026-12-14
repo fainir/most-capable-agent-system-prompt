@@ -46,4 +46,4 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root to s
 
 ## Try the real note
 
-The author of this repository also builds Plainer. [Open the sample note](https://plainer.app/demo/from-agent-guide) in a fresh browser, add a line, undo it and redo it. At 320 pixels the plus button opens the Add element picker. Close it and reload. The line stays in this browser, and you can choose **Keep a copy** when you want a free account to save the note.
+The author of this repository also builds Plainer. [Open the sample note](https://plainer.app/demo/from-agent-guide) in a fresh browser, add a line, undo it and redo it. At 320 pixels the plus button opens the Add element picker. Close it and reload. The line stays in this browser. **Keep a copy** opens the free account form with your note still available in the browser.
