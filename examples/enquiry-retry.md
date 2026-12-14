@@ -18,6 +18,14 @@ All five checks should pass.
 - Have the provider accept the message and then time out. Reconciliation finds the receipt and saves the accepted state after one send attempt.
 - Reconcile without a receipt. The delivery stays unknown for review.
 
+## Reject blank required text
+
+Native `required` catches an empty input. A name that contains only spaces or a message that contains only line breaks can still pass that check. For a required text input or textarea, use `value.trim() === ''` to decide whether its content is missing. Run the check before constructing the request. Show the field’s error, focus the first invalid control and preserve every answer the visitor entered. [MDN on required fields](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required).
+
+Download and open the [standalone browser check](required-enquiry-text.html). Enter only whitespace in Name and Message, with a valid example email. The check should flag both fields and focus Name. Enter a real test name, keep Message blank, and check that focus moves to Message. Then enter a multiline message and check that the captured values preserve its whitespace and line breaks. Optional Notes can be blank.
+
+Repeat the same cases in your editor preview and generated site with the delivery request intercepted. Require zero delivery attempts for either blank required field and one attempt for the completed form. Apply the same rule at your receiving endpoint if it accepts native submissions. [W3C form notifications](https://www.w3.org/WAI/tutorials/forms/notifications/).
+
 ## Test the contact form with JavaScript off
 
 If the form already uses Web3Forms, set `action="https://api.web3forms.com/submit"` and `method="post"`. Keep the named fields and honeypot. Render the existing public access key and an absolute HTTPS thank-you URL on the same site as hidden `access_key` and `redirect` fields. If a script also submits the form, send `FormData` or JSON and omit `redirect` so the script can read the JSON result. [Web3Forms native form and redirects](https://docs.web3forms.com/getting-started/customizations/redirection) · [Submission responses](https://docs.web3forms.com/getting-started/api-reference).

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Required enquiry text check</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #1b2530; background: #f5f7fa; }
+    body { margin: 0; }
+    main { max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.75rem; line-height: 1.15; margin: 0 0 .75rem; }
+    form { background: #fff; border: 1px solid #cbd4de; border-radius: .6rem; padding: 1rem; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    label:first-child { margin-top: 0; }
+    input, textarea {
+      box-sizing: border-box; width: 100%; min-height: 44px; margin-top: .25rem; padding: .5rem;
+      color: inherit; background: #fff; border: 1px solid #697786; border-radius: .25rem; font: inherit;
+    }
+    textarea { min-height: 5.5rem; }
+    button { min-height: 44px; margin-top: 1rem; padding: .5rem 1rem; border: 0; border-radius: .3rem; background: #173a5e; color: #fff; font: inherit; }
+    :focus-visible { outline: 2px solid #174f91; outline-offset: 2px; }
+    [aria-invalid="true"] { border-color: #a22625; }
+    .error { margin: .25rem 0; color: #8b1c1c; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; background: #edf2f6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Check required enquiry text</h1>
+    <p>Use fictional details. This local form shows what it would send.</p>
+    <form method="post" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required aria-describedby="name-error">
+      <p id="name-error" class="error" hidden></p>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required aria-describedby="email-error">
+      <p id="email-error" class="error" hidden></p>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+      <p id="message-error" class="error" hidden></p>
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" aria-describedby="notes-error"></textarea>
+      <p id="notes-error" class="error" hidden></p>
+
+      <button type="submit" disabled>Check enquiry</button>
+    </form>
+    <noscript><p>Enable JavaScript to run the local check.</p></noscript>
+    <p role="status"></p>
+    <pre aria-label="Captured form values" hidden></pre>
+  </main>
+  <script>
+    const form = document.querySelector('form');
+    const fields = [...form.querySelectorAll('input, textarea')];
+    const status = document.querySelector('[role="status"]');
+    const record = document.querySelector('pre');
+
+    function fieldProblem(field) {
+      const isText = field.type === 'text' || field.tagName === 'TEXTAREA';
+      if (field.required && isText && field.value.trim() === '') {
+        return field.name === 'name' ? 'Enter your name.' : 'Enter a message.';
+      }
+      return field.validity.valid ? '' : field.validationMessage;
+    }
+
+    function showProblem(field, message) {
+      const error = document.getElementById(field.id + '-error');
+      error.textContent = message;
+      error.hidden = !message;
+      if (message) field.setAttribute('aria-invalid', 'true');
+      else field.removeAttribute('aria-invalid');
+    }
+
+    form.addEventListener('input', event => {
+      const field = event.target;
+      if (field.getAttribute('aria-invalid') === 'true') showProblem(field, fieldProblem(field));
+      status.textContent = '';
+      record.hidden = true;
+      record.textContent = '';
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      let firstInvalid;
+      for (const field of fields) {
+        const message = fieldProblem(field);
+        showProblem(field, message);
+        if (message && !firstInvalid) firstInvalid = field;
+      }
+      if (firstInvalid) {
+        status.textContent = 'Check the highlighted fields.';
+        record.hidden = true;
+        record.textContent = '';
+        firstInvalid.focus();
+        return;
+      }
+      status.textContent = 'The enquiry passed the local check.';
+      record.textContent = JSON.stringify(Object.fromEntries(new FormData(form)), null, 2);
+      record.hidden = false;
+    });
+    form.querySelector('button').disabled = false;
+  </script>
+</body>
+</html>
