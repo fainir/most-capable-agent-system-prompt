@@ -69,6 +69,8 @@ On iPhone or iPad, [try the app’s first-note check](https://github.com/fainir/
 
 **Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
 
+**Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](examples/plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
+
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
 
 **Keep a learning-session summary.** [Reopen and update a Markdown review checklist](examples/plainer-learning-session-summary.md) in Plainer’s guest editor.

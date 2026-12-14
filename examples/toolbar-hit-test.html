@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toolbar tap-target example</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+    .toolbar {
+      position: relative;
+      display: flex;
+      inline-size: min(100%, 30rem);
+      border-block: 1px solid GrayText;
+      padding-block: 0.5rem;
+    }
+    .history {
+      display: flex;
+      gap: 0.25rem;
+    }
+    button {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+      border: 1px solid ButtonBorder;
+      border-radius: 0.25rem;
+      padding-inline: 0.625rem;
+      background: ButtonFace;
+      color: ButtonText;
+      font: inherit;
+    }
+    .add {
+      position: relative;
+      display: inline-flex;
+      gap: 0.375rem;
+      align-items: center;
+      justify-content: center;
+      margin-inline-start: auto;
+    }
+    @media (max-width: 360px) {
+      html[data-layout="overlap"] .history {
+        position: absolute;
+        inset-inline-start: 40%;
+      }
+      html:not([data-layout="overlap"]) .add-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Which button received the tap?</h1>
+  <p>Set the viewport to 320 CSS pixels wide and tap the center of Redo in each layout.</p>
+  <p><a href="?layout=overlap">Reproduce the overlap</a> · <a href="?layout=fixed">Try the fixed toolbar</a></p>
+  <div class="toolbar" role="group" aria-label="Example toolbar">
+    <div class="history">
+      <button type="button" aria-label="Undo"><span aria-hidden="true">↶</span></button>
+      <button type="button" aria-label="Redo"><span aria-hidden="true">↷</span></button>
+    </div>
+    <button class="add" type="button" aria-label="Add element">
+      <span aria-hidden="true">+</span><span class="add-label">Add element</span>
+    </button>
+  </div>
+  <p><output id="result" aria-live="polite">No action yet.</output></p>
+  <script>
+    document.documentElement.dataset.layout = new URLSearchParams(location.search).get("layout") ?? "fixed";
+    const result = document.querySelector("#result");
+    document.querySelector(".toolbar").addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (button) result.textContent = button.getAttribute("aria-label") + " received the tap.";
+    });
+  </script>
+</body>
+</html>
