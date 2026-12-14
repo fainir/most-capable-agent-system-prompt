@@ -130,6 +130,8 @@ Once that check passes, [try a second export in a fresh session](examples/verifi
 
 [Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
 
+**Open the sample board in Plainer’s guest workspace.** Save [board-status-snapshot.md](https://raw.githubusercontent.com/fainir/plainer-code/main/examples/board-status-snapshot.md). In the [guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-board-sample), choose **Upload files**. On a phone, choose **New** first. Find **10:00 UTC** and the next step under **Review the pilot guide**, then reload and check that the board reopens.
+
 **Read a board snapshot in ChatGPT or Claude.** Import the fictional board into a Plainer account containing only sample files. Open [Plainer’s ChatGPT setup](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt) or [Plainer in the Claude Directory](https://claude.ai/directory/plainer). Make sure your chat is connected to the sample account with **Read files**, then ask for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
