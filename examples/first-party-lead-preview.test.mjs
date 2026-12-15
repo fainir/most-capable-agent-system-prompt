@@ -13,14 +13,14 @@ function makePreview() {
 
   const emit = (event) => events.push({ event, route });
 
-  function visit(pathname, { consent = false, gpc = false } = {}) {
+  function visit(pathname, permission) {
     if (route !== pathname) {
       route = pathname;
       viewed = false;
       formStarted = false;
       submission = null;
     }
-    permitted = publicPages.has(route) && consent === true && gpc !== true;
+    permitted = publicPages.has(route) && permission?.consent === true && permission.gpc !== true;
     if (!permitted) {
       submission = null;
       return;
@@ -87,6 +87,15 @@ test('denial and Global Privacy Control suppress the sample events', () => {
     assert.equal(preview.beginSubmission(), null);
     assert.deepEqual(preview.events, []);
   }
+});
+
+test('missing or malformed permission options leave measurement off', () => {
+  const preview = makePreview();
+  for (const invalid of [undefined, null, false, { consent: 'yes' }]) {
+    preview.visit('/contact', invalid);
+    assert.equal(preview.beginSubmission(), null);
+  }
+  assert.deepEqual(preview.events, []);
 });
 
 test('giving consent measures the current view without replaying earlier routes', () => {
