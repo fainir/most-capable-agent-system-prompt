@@ -45,6 +45,14 @@ curl -fsSL "$page_url" | python3 examples/check-preview-head.py
 
 The first declaration for each of `og:title`, `og:type`, `og:image` and `og:url` needs a value in the response head. Run the check on the affected route and one other route after deploying. Compare their titles and page URLs, then open the first image URL and confirm it returns an image. Repeat with the preview service’s user agent if your server varies the HTML. [Open Graph metadata](https://ogp.me/#metadata)
 
+For routes listed in a sitemap, add `--page-url` with the public URL from the sitemap. You can test the staging response against that same public URL before deploying.
+
+```sh
+curl -fsSL "$response_url" | python3 examples/check-preview-head.py --page-url "$sitemap_url"
+```
+
+The check requires one canonical link and an `og:url` that both match the sitemap URL exactly, plus the original Open Graph fields, `og:description`, `og:site_name`, and `twitter:card` in the response head. Open the image URL and test the published link in the apps where people share it to verify the rendered card.
+
 ## Choose what to monitor
 
 Use **Set up free monitoring for this site** to start with one project. If both sites need daily insights, compare [Betterloop Pro at US$19 a month](https://betterloopai.com/pricing/from-two-site-review), plus any applicable tax. Pro covers up to five projects and 500,000 monthly events. From either site’s report, **Review Pro for multiple sites** carries that site into signup. After signup, you can choose the upgrade in Billing and set up each monitored site in its own project.

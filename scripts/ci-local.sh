@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Documentation-only repository; no hosted CI or build dependencies.
+# Documentation and self-contained examples; no hosted CI or build dependencies.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 git diff --check
@@ -16,3 +16,4 @@ for name in ('README.md', 'examples/plainer-docker-handoff.md'):
         assert (source.parent / target.split('#')[0]).exists(), f'{name}: missing {target}'
 print('Documentation fences and local links passed')
 PY
+python3 -I examples/test_check_preview_head.py
