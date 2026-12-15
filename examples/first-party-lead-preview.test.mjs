@@ -20,7 +20,10 @@ function makePreview() {
       formStarted = false;
       submission = null;
     }
-    permitted = publicPages.has(route) && permission?.consent === true && permission.gpc !== true;
+    const privacySignal = permission?.gpc;
+    permitted = publicPages.has(route)
+      && permission?.consent === true
+      && (privacySignal === undefined || privacySignal === false);
     if (!permitted) {
       submission = null;
       return;
@@ -91,7 +94,8 @@ test('denial and Global Privacy Control suppress the sample events', () => {
 
 test('missing or malformed permission options leave measurement off', () => {
   const preview = makePreview();
-  for (const invalid of [undefined, null, false, { consent: 'yes' }]) {
+  const malformedGpc = ['true', 'false', 0, null, {}].map((gpc) => ({ consent: true, gpc }));
+  for (const invalid of [undefined, null, false, { consent: 'yes' }, ...malformedGpc]) {
     preview.visit('/contact', invalid);
     assert.equal(preview.beginSubmission(), null);
   }

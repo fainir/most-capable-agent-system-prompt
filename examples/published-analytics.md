@@ -30,7 +30,7 @@ Run an isolated acceptance test with Node.js:
 node --test examples/first-party-lead-preview.test.mjs
 ```
 
-The fixture models a consented first-party collector with an in-memory receiver. A successful contact attempt emits one view, one form start and one accepted lead. It also checks client navigation, repeated renders, a fixed CTA label, denied consent, Global Privacy Control, private routes, and late or repeated responses. Every event contains only an allowlisted event name and a public path.
+The fixture models a consented first-party collector with an in-memory receiver. A successful contact attempt emits one view, one form start and one accepted lead. It also checks client navigation, repeated renders, a fixed CTA label, denied consent, Global Privacy Control, private routes, and late or repeated responses. Measurement requires explicit consent. Global Privacy Control and malformed privacy signals keep it off. Every event contains only an allowlisted event name and a public path.
 
 - For an isolated router adapter, sample the current public pathname once, subscribe to TanStack's `onResolved` event, and remove the subscription on cleanup. Reuse one path allowlist for the initial render and later routes. Use the provider's existing pageview collection when it already covers those routes. [TanStack Router events](https://tanstack.com/router/latest/docs/guide/router-events).
 - Count the first interaction with the contact form as a start. Count a lead after the server confirms success. Pass a boolean and the current attempt to the preview observer. Keep form fields, full URLs, payment details and search strings out of its payload. Use the traffic provider's existing source and landing-page reports.
