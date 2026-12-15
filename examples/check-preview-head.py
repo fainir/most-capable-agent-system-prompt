@@ -8,9 +8,10 @@ from urllib.parse import urlsplit
 
 REQUIRED = ("og:title", "og:type", "og:image", "og:url")
 PAGE_REQUIRED = REQUIRED + ("og:description", "og:site_name", "twitter:card")
-INERT_TAGS = {"template", "noscript"}
-TEXT_TAGS = {"title", "script", "style", "noframes"}
-HEAD_TAGS = {"html", "base", "basefont", "bgsound", "link", "meta"} | INERT_TAGS | TEXT_TAGS
+OG_IMAGE_PROPERTIES = {"og:image", "og:image:url", "og:image:secure_url"}
+INERT_TAGS = {"template"}
+TEXT_TAGS = {"title", "script", "style", "noframes", "noscript"}
+HEAD_TAGS = {"html", "head", "base", "basefont", "bgsound", "link", "meta"} | INERT_TAGS | TEXT_TAGS
 
 
 def valid_public_url(value):
@@ -24,7 +25,7 @@ def valid_public_url(value):
 
 
 class PreviewHead(HTMLParser):
-    CDATA_CONTENT_ELEMENTS = ("script", "style", "title", "noframes")
+    CDATA_CONTENT_ELEMENTS = tuple(TEXT_TAGS)
 
     def __init__(self):
         super().__init__()
@@ -34,6 +35,7 @@ class PreviewHead(HTMLParser):
         self.text_tag = None
         self.values = {}
         self.canonicals = []
+        self.images = {"og:image": [], "twitter:image": []}
 
     def handle_starttag(self, tag, attrs):
         if not self.started and tag in {"head", "body"}:
@@ -58,19 +60,31 @@ class PreviewHead(HTMLParser):
             if "canonical" in rel:
                 self.canonicals.append((fields.get("href") or "").strip())
         elif tag == "meta":
-            fields = dict(attrs)
+            fields = {}
+            for name, value in attrs:
+                fields.setdefault(name, value)
             key = (fields.get("property") or "").strip().lower()
+            name = (fields.get("name") or "").strip().lower()
             content = (fields.get("content") or "").strip()
+            if key in OG_IMAGE_PROPERTIES:
+                self.images["og:image"].append(content)
+            if "twitter:image" in (key, name):
+                self.images["twitter:image"].append(content)
             if key == "og:image:url":
                 key = "og:image"
             if key in PAGE_REQUIRED:
                 self.values.setdefault(key, content)
-            if (fields.get("name") or "").strip().lower() == "twitter:card":
+            if name == "twitter:card":
                 self.values.setdefault("twitter:card", content)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
 
     def handle_endtag(self, tag):
         if tag == self.text_tag:
             self.text_tag = None
+        elif self.text_tag:
+            return
         elif self.inert:
             if tag == self.inert[-1]:
                 self.inert.pop()
@@ -85,9 +99,12 @@ class PreviewHead(HTMLParser):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--page-url", help="expected absolute canonical URL from the sitemap")
+    parser.add_argument("--image-url", help="expected absolute URL for the Open Graph and Twitter images")
     args = parser.parse_args()
     if args.page_url is not None and not valid_public_url(args.page_url):
         parser.error("--page-url must be an absolute HTTP or HTTPS URL")
+    if args.image_url is not None and not valid_public_url(args.image_url):
+        parser.error("--image-url must be an absolute HTTP or HTTPS URL")
 
     head = PreviewHead()
     head.feed(sys.stdin.read())
@@ -104,9 +121,20 @@ if __name__ == "__main__":
         og_url = head.values.get("og:url")
         if og_url and og_url != args.page_url:
             problems.append(f"Expected og:url {args.page_url}, found {og_url!r}.")
+    if args.image_url is not None:
+        for key, images in head.images.items():
+            if not images:
+                if key not in missing:
+                    problems.append(f"Missing in response head: {key}")
+                continue
+            for image in images:
+                if image != args.image_url:
+                    problems.append(f"Expected {key} {args.image_url}, found {image!r}.")
     if problems:
         raise SystemExit("\n".join(problems))
-    if args.page_url is not None:
+    if args.image_url is not None:
+        print("PASS: Open Graph and Twitter images match the expected URL.")
+    elif args.page_url is not None:
         print("PASS: the canonical, Open Graph values and Twitter card match the page requirements.")
     else:
         print("PASS: all four Open Graph values are in the response head.")

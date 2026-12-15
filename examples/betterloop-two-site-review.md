@@ -53,6 +53,16 @@ curl -fsSL "$response_url" | python3 examples/check-preview-head.py --page-url "
 
 The check requires one canonical link and an `og:url` that both match the sitemap URL exactly, plus the original Open Graph fields, `og:description`, `og:site_name`, and `twitter:card` in the response head. Open the image URL and test the published link in the apps where people share it to verify the rendered card.
 
+## Verify replacement share artwork
+
+When replacing a default share image, give the new file its own URL. Set `response_url` to a staging or public page and `expected_image` to that page’s intended absolute image URL. Run the check separately for pages with their own artwork.
+
+```sh
+curl -fsSL "$response_url" | python3 -I examples/check-preview-head.py --image-url "$expected_image"
+```
+
+The check requires explicit Open Graph and Twitter image tags and fails if a second tag still points to the retired file. Combine `--image-url` with `--page-url` to pin the canonical and image in the same run. After publishing, open the declared image to confirm the artwork and check the rendered card in a sharing app.
+
 ## Choose what to monitor
 
 Use **Set up free monitoring for this site** to start with one project. If both sites need daily insights, compare [Betterloop Pro at US$19 a month](https://betterloopai.com/pricing/from-two-site-review), plus any applicable tax. Pro covers up to five projects and 500,000 monthly events. From either site’s report, **Review Pro for multiple sites** carries that site into signup. After signup, you can choose the upgrade in Billing and set up each monitored site in its own project.
