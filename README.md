@@ -35,7 +35,7 @@ Ask before: Merging or publishing.
 
 **Try a working example:** [Apps and starter projects](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#projects) · [Full portfolio and concepts](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#portfolio) · [Open-source tools](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#open-source).
 
-**Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. When you rerun the check, allow the 15-minute report cache to expire. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
+**Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. After publishing the change, choose **Recheck this page** in the completed report to read the live page again. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
 
 For a weekly recheck of that page, enter your email under **Email me this report and re-check my site every week** and select **Email me**. The first email links to the report. Later updates show what changed and the top fix, when there is one. Each email has a one-click unsubscribe.
 
@@ -49,7 +49,7 @@ For a bilingual cutover, verify the localized pages and old-host redirects befor
 
 For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
 
-**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project.
+**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project. Then install the snippet on your site and confirm its first event in Setup.
 
 [Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
 
