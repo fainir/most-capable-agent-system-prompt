@@ -13,7 +13,7 @@ Run the same check on two sites you manage. Use the results to decide what belon
 | First site |  |  |  |
 | Second site |  |  |  |
 
-For example, follow a redirect to its final page before interpreting a canonical finding. After a fix, wait 15 minutes for a cached result to expire and compare the new finding against the same address. The free check reads one submitted page at a time.
+For example, follow a redirect to its final page before interpreting a canonical finding. After publishing a fix, choose **Recheck this page** in the completed report and compare the new finding against the same address. If you updated a share image, compare the **Open Graph image URL** and **X image URL** rows with the addresses you published. The report hides query strings and fragments. Check the page source if those parts changed. The free check reads one submitted page at a time.
 
 ## GitHub Pages share preview
 
