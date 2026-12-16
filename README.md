@@ -67,6 +67,8 @@ On WordPress, [set up monitoring after statistics consent](https://betterloopai.
 
 **Review a CRM follow-up draft.** [Test a draft workflow with a fictional lead](examples/revdesk-draft-review.md).
 
+**Choose a first automation.** [Try a Spanish browser exercise that turns one repeatable task into an editable enquiry](examples/first-automation.md).
+
 **Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
 
 On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-note?utm_source=github&utm_medium=readme&utm_campaign=plainer-ipad-agent-guide). Save one line and reopen the note from **Drive** after a reload. [Get Plainer for iPad on the App Store](https://apps.apple.com/app/plainer-notes-and-planning/id6835037562?platform=ipad). In the installed app, [follow the first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Qué automatizo primero?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172d28;
+      background: #f3f7f3;
+      line-height: 1.5;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 68rem; margin: auto; padding: clamp(1rem, 4vw, 4rem); }
+    header { margin-block-end: 1.5rem; }
+    h1, h2, p { margin-block-start: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.12; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+    .panel { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid #a5b8af; border-radius: .85rem; background: #fff; }
+    .questions { display: grid; gap: 1rem; margin-block-end: 1.25rem; }
+    label, summary { display: block; font-weight: 650; }
+    select, input, textarea, button { font: inherit; }
+    select, input, textarea {
+      display: block;
+      margin-block-start: .35rem;
+      padding: .55rem .65rem;
+      width: 100%;
+      min-height: 2.75rem;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #71897d;
+      border-radius: .35rem;
+    }
+    textarea { min-height: 9rem; resize: vertical; }
+    button {
+      min-height: 2.75rem;
+      padding: .55rem .95rem;
+      border: 1px solid #255247;
+      border-radius: .4rem;
+      background: #17483d;
+      color: #fff;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover { background: #103a31; }
+    .secondary { background: #fff; color: #17483d; }
+    .secondary:hover { background: #e7f1eb; }
+    :focus-visible { outline: 3px solid #195ac4; outline-offset: 4px; }
+    .hint, .error { margin: .25rem 0 0; font-size: .94rem; }
+    .error { color: #9b2920; }
+    [aria-invalid="true"] { border: 2px solid #9b2920; }
+    .result { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid #a5b8af; }
+    .rules p:last-child { margin-block-end: 0; }
+    #consulta { margin-block-start: 1rem; }
+    #consulta button { margin-block-start: .75rem; }
+    #draft-status { margin: .5rem 0 0; }
+    @media (max-width: 45rem) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>¿Qué automatizo primero?</h1>
+      <p>Elige una tarea. Te mostramos un primer paso para evaluarla.</p>
+      <button type="button" id="open-draft" class="secondary">Abrir borrador de consulta</button>
+    </header>
+    <div class="layout">
+      <section class="panel" aria-labelledby="task-heading">
+        <h2 id="task-heading">Evalúa una tarea</h2>
+        <form id="assessment" novalidate>
+          <div class="questions">
+            <div>
+              <label for="task">¿Qué tarea quieres evaluar?</label>
+              <select id="task" required>
+                <option value="">Selecciona una tarea</option>
+                <option>Responder consultas</option>
+                <option>Agendar citas</option>
+                <option>Registrar facturas</option>
+                <option>Mover datos entre hojas de cálculo</option>
+                <option>Otra tarea repetitiva</option>
+              </select>
+              <p class="error" id="task-error" hidden>Selecciona una tarea.</p>
+            </div>
+            <div>
+              <label for="hours">¿Cuántas horas por semana te lleva?</label>
+              <input id="hours" type="number" inputmode="decimal" min="0" max="168" step="any" required aria-describedby="hours-hint">
+              <p class="hint" id="hours-hint">Introduce una estimación para una persona.</p>
+              <p class="error" id="hours-error" hidden>Introduce un número de horas entre 0 y 168.</p>
+            </div>
+            <div>
+              <label for="repeatable">¿Los pasos suelen ser los mismos?</label>
+              <select id="repeatable" required>
+                <option value="">Elige una respuesta</option>
+                <option value="yes">Sí, casi siempre</option>
+                <option value="no">No, cambian con frecuencia</option>
+              </select>
+              <p class="error" id="repeatable-error" hidden>Indica si los pasos suelen repetirse.</p>
+            </div>
+            <div>
+              <label for="digital">¿La información ya está en formato digital?</label>
+              <select id="digital" required>
+                <option value="">Elige una respuesta</option>
+                <option value="yes">Sí, está en formato digital</option>
+                <option value="no">No, todavía está en papel o sin registrar</option>
+              </select>
+              <p class="error" id="digital-error" hidden>Indica si la información está en formato digital.</p>
+            </div>
+          </div>
+          <button type="submit">Ver resultado</button>
+        </form>
+        <section id="result" class="result" aria-labelledby="outcome" hidden>
+          <h2 id="outcome" tabindex="-1" aria-describedby="reason annual-time"></h2>
+          <div role="status">
+            <p id="reason"></p>
+            <p id="annual-time"></p>
+          </div>
+          <button type="button" id="prepare-draft">Preparar consulta con este resultado</button>
+        </section>
+      </section>
+      <aside class="panel rules" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Reglas del ejemplo</h2>
+        <p><strong>Todavía no.</strong> Menos de una hora por semana, o pasos variables con información en papel.</p>
+        <p><strong>Buen primer candidato.</strong> Dos horas o más por semana, pasos repetibles e información digital.</p>
+        <p><strong>Necesita preparación.</strong> Los demás casos. Documenta los pasos o digitaliza la información antes de un piloto.</p>
+      </aside>
+    </div>
+    <section id="consulta" class="panel" aria-labelledby="draft-heading" hidden>
+      <h2 id="draft-heading">Borrador para pedir una llamada</h2>
+      <p>Revisa y edita el texto antes de compartirlo. Este borrador queda en la pestaña.</p>
+      <label for="message">Mensaje</label>
+      <textarea id="message" rows="6"></textarea>
+      <button type="button" id="copy-draft">Copiar mensaje</button>
+      <p id="draft-status" role="status"></p>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#assessment');
+    const fields = [...form.querySelectorAll('input, select')];
+    const task = document.querySelector('#task');
+    const hours = document.querySelector('#hours');
+    const repeatable = document.querySelector('#repeatable');
+    const digital = document.querySelector('#digital');
+    const result = document.querySelector('#result');
+    const outcome = document.querySelector('#outcome');
+    const reason = document.querySelector('#reason');
+    const annualTime = document.querySelector('#annual-time');
+    const contact = document.querySelector('#consulta');
+    const message = document.querySelector('#message');
+    const draftStatus = document.querySelector('#draft-status');
+    const number = new Intl.NumberFormat('es', { maximumFractionDigits: 2 });
+    let summary = '';
+    let lastSuggestedDraft = '';
+
+    function assess(weeklyHours, sameSteps, digitalRecords) {
+      if (weeklyHours < 1) {
+        return ['Todavía no', 'La tarea ocupa menos de una hora por semana. Busca una tarea que te lleve más tiempo.'];
+      }
+      if (!sameSteps && !digitalRecords) {
+        return ['Todavía no', 'Los pasos cambian y la información está en papel. Registra primero unos ejemplos y revisa qué tienen en común.'];
+      }
+      if (weeklyHours >= 2 && sameSteps && digitalRecords) {
+        return ['Buen primer candidato', 'Los pasos se repiten y puedes usar datos digitales. Prueba un solo paso con un ejemplo.'];
+      }
+      if (!sameSteps) {
+        return ['Necesita preparación', 'Escribe los pasos habituales y anota qué casos necesitan una decisión humana.'];
+      }
+      if (!digitalRecords) {
+        return ['Necesita preparación', 'Pasa un ejemplo a un formato digital que puedas revisar antes de probar el proceso.'];
+      }
+      return ['Necesita preparación', 'La tarea ocupa entre una y dos horas por semana. Mide otra semana y delimita un paso pequeño.'];
+    }
+
+    function showDraft(suggestedDraft = '') {
+      const hasEditedDraft = message.value.trim() !== '' && message.value !== lastSuggestedDraft;
+      const insertDraft = suggestedDraft !== '' && !hasEditedDraft;
+      if (insertDraft) {
+        message.value = suggestedDraft;
+        lastSuggestedDraft = suggestedDraft;
+      }
+      contact.hidden = false;
+      draftStatus.textContent = suggestedDraft && hasEditedDraft ? 'Tu mensaje editado sigue en el borrador.' : '';
+      message.focus();
+      if (insertDraft) {
+        message.setSelectionRange(0, 0);
+        message.scrollTop = 0;
+      }
+    }
+
+    function showValidation(field, invalid) {
+      const error = document.getElementById(field.id + '-error');
+      const descriptions = field === hours ? ['hours-hint'] : [];
+      if (invalid) descriptions.push(error.id);
+      field.setAttribute('aria-invalid', String(invalid));
+      error.hidden = !invalid;
+      if (descriptions.length) field.setAttribute('aria-describedby', descriptions.join(' '));
+      else field.removeAttribute('aria-describedby');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      for (const field of fields) {
+        showValidation(field, !field.validity.valid);
+      }
+      const invalid = fields.find((field) => !field.validity.valid);
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+
+      const weeklyHours = hours.valueAsNumber;
+      const [title, explanation] = assess(weeklyHours, repeatable.value === 'yes', digital.value === 'yes');
+      const yearly = number.format(weeklyHours * 52);
+      summary = [
+        'Me gustaría revisar cómo gestionar esta tarea: ' + task.value + '.',
+        'Tiempo actual estimado: ' + number.format(weeklyHours) + ' h por semana (' + yearly + ' h al año).',
+        '¿Pasos repetibles? ' + repeatable.selectedOptions[0].text + '.',
+        '¿Información digital? ' + digital.selectedOptions[0].text + '.',
+        'Resultado orientativo: ' + title + '.'
+      ].join('\n');
+      result.hidden = false;
+      outcome.textContent = title;
+      reason.textContent = explanation;
+      annualTime.textContent = 'Tiempo actual estimado: ' + yearly + ' horas al año.';
+      outcome.focus();
+    });
+
+    form.addEventListener('input', (event) => {
+      const field = event.target;
+      if (fields.includes(field) && field.validity.valid) {
+        showValidation(field, false);
+      }
+      result.hidden = true;
+      summary = '';
+    });
+
+    document.querySelector('#open-draft').addEventListener('click', () => showDraft());
+    document.querySelector('#prepare-draft').addEventListener('click', () => showDraft(summary));
+    document.querySelector('#copy-draft').addEventListener('click', async () => {
+      if (!message.value.trim()) {
+        draftStatus.textContent = 'Escribe un mensaje para copiar.';
+        message.focus();
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(message.value);
+        draftStatus.textContent = 'Mensaje copiado.';
+      } catch {
+        message.focus();
+        message.select();
+        draftStatus.textContent = 'Texto seleccionado. Usa el comando Copiar de tu dispositivo.';
+      }
+    });
+  </script>
+</body>
+</html>
