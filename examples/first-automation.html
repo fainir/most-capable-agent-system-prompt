@@ -177,13 +177,18 @@
 
     function showDraft(suggestedDraft = '') {
       const hasEditedDraft = message.value.trim() !== '' && message.value !== lastSuggestedDraft;
-      if (suggestedDraft && !hasEditedDraft) {
+      const insertDraft = suggestedDraft !== '' && !hasEditedDraft;
+      if (insertDraft) {
         message.value = suggestedDraft;
         lastSuggestedDraft = suggestedDraft;
       }
       contact.hidden = false;
       draftStatus.textContent = suggestedDraft && hasEditedDraft ? 'Tu mensaje editado sigue en el borrador.' : '';
       message.focus();
+      if (insertDraft) {
+        message.setSelectionRange(0, 0);
+        message.scrollTop = 0;
+      }
     }
 
     function showValidation(field, invalid) {
