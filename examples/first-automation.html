@@ -76,7 +76,7 @@
           <div class="questions">
             <div>
               <label for="task">¿Qué tarea quieres evaluar?</label>
-              <select id="task" required aria-describedby="task-error">
+              <select id="task" required>
                 <option value="">Selecciona una tarea</option>
                 <option>Responder consultas</option>
                 <option>Agendar citas</option>
@@ -88,13 +88,13 @@
             </div>
             <div>
               <label for="hours">¿Cuántas horas por semana te lleva?</label>
-              <input id="hours" type="number" inputmode="decimal" min="0" max="168" step="any" required aria-describedby="hours-hint hours-error">
+              <input id="hours" type="number" inputmode="decimal" min="0" max="168" step="any" required aria-describedby="hours-hint">
               <p class="hint" id="hours-hint">Introduce una estimación para una persona.</p>
               <p class="error" id="hours-error" hidden>Introduce un número de horas entre 0 y 168.</p>
             </div>
             <div>
               <label for="repeatable">¿Los pasos suelen ser los mismos?</label>
-              <select id="repeatable" required aria-describedby="repeatable-error">
+              <select id="repeatable" required>
                 <option value="">Elige una respuesta</option>
                 <option value="yes">Sí, casi siempre</option>
                 <option value="no">No, cambian con frecuencia</option>
@@ -103,7 +103,7 @@
             </div>
             <div>
               <label for="digital">¿La información ya está en formato digital?</label>
-              <select id="digital" required aria-describedby="digital-error">
+              <select id="digital" required>
                 <option value="">Elige una respuesta</option>
                 <option value="yes">Sí, está en formato digital</option>
                 <option value="no">No, todavía está en papel o sin registrar</option>
@@ -186,12 +186,20 @@
       message.focus();
     }
 
+    function showValidation(field, invalid) {
+      const error = document.getElementById(field.id + '-error');
+      const descriptions = field === hours ? ['hours-hint'] : [];
+      if (invalid) descriptions.push(error.id);
+      field.setAttribute('aria-invalid', String(invalid));
+      error.hidden = !invalid;
+      if (descriptions.length) field.setAttribute('aria-describedby', descriptions.join(' '));
+      else field.removeAttribute('aria-describedby');
+    }
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       for (const field of fields) {
-        const invalid = !field.validity.valid;
-        field.setAttribute('aria-invalid', String(invalid));
-        document.getElementById(field.id + '-error').hidden = !invalid;
+        showValidation(field, !field.validity.valid);
       }
       const invalid = fields.find((field) => !field.validity.valid);
       if (invalid) {
@@ -219,8 +227,7 @@
     form.addEventListener('input', (event) => {
       const field = event.target;
       if (fields.includes(field) && field.validity.valid) {
-        field.removeAttribute('aria-invalid');
-        document.getElementById(field.id + '-error').hidden = true;
+        showValidation(field, false);
       }
       result.hidden = true;
       summary = '';
