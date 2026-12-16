@@ -14,11 +14,12 @@ OPEN_GRAPH = f"""
 <meta property="og:image:url" content="{IMAGE_URL}">
 <meta property="og:url" content="{PAGE_URL}">
 """
-EXTRA_TAGS = """
+CARD_TAGS = """
 <meta property="og:description" content="View the projects.">
-<meta property="og:site_name" content="Example">
 <meta name="twitter:card" content="summary_large_image">
 """
+SITE_NAME = '<meta property="og:site_name" content="Example">'
+EXTRA_TAGS = CARD_TAGS + SITE_NAME
 TWITTER_IMAGE = f'<meta name="twitter:image" content="{IMAGE_URL}">'
 
 
@@ -47,6 +48,40 @@ class PreviewHeadTest(unittest.TestCase):
         result = run_check(CANONICAL + OPEN_GRAPH, "--page-url", PAGE_URL)
         self.assertEqual(result.returncode, 1)
         self.assertIn("Missing in response head: og:description, og:site_name, twitter:card", result.stderr)
+
+    def test_allows_a_page_without_site_name_with_the_explicit_option(self):
+        head = CANONICAL + OPEN_GRAPH + CARD_TAGS + TWITTER_IMAGE
+        result = run_check(head, "--page-url", PAGE_URL, "--image-url", IMAGE_URL, "--no-site-name")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_rejects_site_name_even_when_the_tag_is_empty(self):
+        for site_name in (SITE_NAME, '<meta name="OG:Site_Name" content="">'):
+            with self.subTest(tag=site_name):
+                result = run_check(OPEN_GRAPH + site_name, "--no-site-name")
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("Unexpected og:site_name in the response head", result.stderr)
+
+    def test_ignores_site_name_inside_inert_markup_or_the_body(self):
+        head = CANONICAL + OPEN_GRAPH + CARD_TAGS + f"<template>{SITE_NAME}</template>"
+        result = run_check(head, "--page-url", PAGE_URL, "--no-site-name", body=SITE_NAME)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_template_delimiters_inside_text_dont_change_which_tags_are_inert(self):
+        for tag in ("textarea", "iframe", "noembed", "xmp"):
+            with self.subTest(tag=tag):
+                inert = f"<template><{tag}></template>{SITE_NAME}</{tag}></template>"
+                result = run_check(OPEN_GRAPH + inert, "--no-site-name")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                before_live_tag = f"<template><{tag}><template></{tag}></template>"
+                result = run_check(OPEN_GRAPH + before_live_tag + SITE_NAME, "--no-site-name")
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn("Unexpected og:site_name in the response head", result.stderr)
+
+    def test_omitting_site_name_keeps_the_other_page_and_image_checks(self):
+        result = run_check(CANONICAL + OPEN_GRAPH, "--page-url", PAGE_URL, "--image-url", IMAGE_URL, "--no-site-name")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Missing in response head: og:description, twitter:card", result.stderr)
+        self.assertIn("Missing in response head: twitter:image", result.stderr)
 
     def test_rejects_duplicate_canonicals(self):
         result = run_check(CANONICAL * 2 + OPEN_GRAPH + EXTRA_TAGS, "--page-url", PAGE_URL)

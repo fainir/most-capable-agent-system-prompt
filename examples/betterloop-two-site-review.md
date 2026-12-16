@@ -51,7 +51,7 @@ For routes listed in a sitemap, add `--page-url` with the public URL from the si
 curl -fsSL "$response_url" | python3 examples/check-preview-head.py --page-url "$sitemap_url"
 ```
 
-The check requires one canonical link and an `og:url` that both match the sitemap URL exactly, plus the original Open Graph fields, `og:description`, `og:site_name`, and `twitter:card` in the response head. Open the image URL and test the published link in the apps where people share it to verify the rendered card.
+By default the check requires one canonical link and an `og:url` that both match the sitemap URL exactly, plus the original Open Graph fields, `og:description`, `og:site_name`, and `twitter:card` in the response head. Open the image URL and test the published link in the apps where people share it to verify the rendered card.
 
 ## Verify replacement share artwork
 
@@ -62,6 +62,17 @@ curl -fsSL "$response_url" | python3 -I examples/check-preview-head.py --image-u
 ```
 
 The check requires explicit Open Graph and Twitter image tags and fails if a second tag still points to the retired file. Combine `--image-url` with `--page-url` to pin the canonical and image in the same run. After publishing, open the declared image to confirm the artwork and check the rendered card in a sharing app.
+
+#### Check a card that omits the site name
+
+Use `--no-site-name` when a page intentionally omits the optional `og:site_name` field. Run it for each public locale and use the image expected for that route. [Open Graph optional metadata](https://ogp.me/#optional).
+
+```sh
+curl -fsSL "$response_url" | python3 -I examples/check-preview-head.py \
+  --page-url "$sitemap_url" --image-url "$expected_image" --no-site-name
+```
+
+The command rejects any site-name tag in the response head, including an empty declaration. It still verifies the canonical, page metadata and both image URLs. Review the localized titles and the rendered artwork separately.
 
 ## Choose what to monitor
 

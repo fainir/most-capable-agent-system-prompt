@@ -25,7 +25,8 @@ def valid_public_url(value):
 
 
 class PreviewHead(HTMLParser):
-    CDATA_CONTENT_ELEMENTS = tuple(TEXT_TAGS)
+    # These bodies may contain tag-like text inside an inert template.
+    CDATA_CONTENT_ELEMENTS = (*TEXT_TAGS, "iframe", "noembed", "textarea", "xmp")
 
     def __init__(self):
         super().__init__()
@@ -36,6 +37,7 @@ class PreviewHead(HTMLParser):
         self.values = {}
         self.canonicals = []
         self.images = {"og:image": [], "twitter:image": []}
+        self.has_site_name = False
 
     def handle_starttag(self, tag, attrs):
         if not self.started and tag in {"head", "body"}:
@@ -66,6 +68,8 @@ class PreviewHead(HTMLParser):
             key = (fields.get("property") or "").strip().lower()
             name = (fields.get("name") or "").strip().lower()
             content = (fields.get("content") or "").strip()
+            if "og:site_name" in (key, name):
+                self.has_site_name = True
             if key in OG_IMAGE_PROPERTIES:
                 self.images["og:image"].append(content)
             if "twitter:image" in (key, name):
@@ -100,6 +104,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--page-url", help="expected absolute canonical URL from the sitemap")
     parser.add_argument("--image-url", help="expected absolute URL for the Open Graph and Twitter images")
+    parser.add_argument("--no-site-name", action="store_true", help="require the response head to omit og:site_name")
     args = parser.parse_args()
     if args.page_url is not None and not valid_public_url(args.page_url):
         parser.error("--page-url must be an absolute HTTP or HTTPS URL")
@@ -109,10 +114,14 @@ if __name__ == "__main__":
     head = PreviewHead()
     head.feed(sys.stdin.read())
     required = PAGE_REQUIRED if args.page_url is not None else REQUIRED
+    if args.no_site_name:
+        required = tuple(key for key in required if key != "og:site_name")
     missing = [key for key in required if not head.values.get(key)]
     problems = []
     if missing:
         problems.append("Missing in response head: " + ", ".join(missing))
+    if args.no_site_name and head.has_site_name:
+        problems.append("Unexpected og:site_name in the response head.")
     if args.page_url is not None:
         if len(head.canonicals) != 1:
             problems.append(f"Expected one canonical link in the response head, found {len(head.canonicals)}.")
