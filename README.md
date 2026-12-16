@@ -35,6 +35,10 @@ Ask before: Merging or publishing.
 
 **Try a working example:** [Apps and starter projects](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#projects) · [Full portfolio and concepts](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#portfolio) · [Open-source tools](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#open-source).
 
+**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
+
+I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
+
 **Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. After publishing the change, choose **Recheck this page** in the completed report to read the live page again. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
 
 For a weekly recheck of that page, enter your email under **Email me this report and re-check my site every week** and select **Email me**. The first email links to the report. Later updates show what changed and the top fix, when there is one. Each email has a one-click unsubscribe.
@@ -73,8 +77,6 @@ On WordPress, [set up monitoring after statistics consent](https://betterloopai.
 
 On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-note?utm_source=github&utm_medium=readme&utm_campaign=plainer-ipad-agent-guide). Save one line and reopen the note from **Drive** after a reload. [Get Plainer for iPad on the App Store](https://apps.apple.com/app/plainer-notes-and-planning/id6835037562?platform=ipad). In the installed app, [follow the first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
 
-**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
-
 **Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](examples/plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
@@ -84,8 +86,6 @@ On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-
 **Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
 
 **Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
-
-I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
 
 For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed) or [add it to your RSS reader](https://myfeed.space/ai/rss.xml?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed).
 
