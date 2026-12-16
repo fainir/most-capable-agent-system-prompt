@@ -81,3 +81,5 @@ The seven checks cover missing contact permission, a blank submission key, dupli
 Open the sample, run the fictional enquiry and choose Replay. Check that you still see one record and one reply draft awaiting approval. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry).
 
 To request a review, describe one form, where an enquiry should go, and how the team confirms delivery. The form opens with Lead capture & follow-up selected and asks before sending your details. [Request a contact-form review](https://aiyourwork.chat/services?utm_source=aiyourwork&utm_medium=guide&utm_campaign=lead-follow-up-demo-en&utm_content=enquiry-native-contact#implementation-request).
+
+If the operator prices jobs by hand, start with the [two-week quote pilot workbook](quote-pilot.md) to measure first contact, quote and win outcomes before choosing what to automate.
