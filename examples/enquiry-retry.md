@@ -64,6 +64,18 @@ Retain the same form values and request key on an uncertain result. Retry the id
 
 Place the WhatsApp link outside the form so it works when the form is invalid or the email provider is unavailable. For a wiring check, use `https://wa.me/12025550114?text=Hello%2C%20I%27d%20like%20to%20ask%20a%20question.` with the example number. Confirm the link contains the expected digits and generic greeting. In a test using a number you control, check that the greeting opens without submitting the form. [WhatsApp click to chat](https://faq.whatsapp.com/5913398998672934/).
 
+## Check a private quote intake
+
+Put a standalone quote form on the main site so a visitor can ask about a job before making a cart. Before sending an owner notification, save the enquiry and one pending notice together. Use a stable submission key for retries and return an opaque receipt. Keep the customer's contact permission and permission to share their details as separate choices. A D1 batch can save the two related records in one transaction. [Cloudflare D1 batch operations](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch).
+
+Run the [fictional intake exercise](referral-intake-check.py) with Python 3.10 or later. It uses SQLite in memory and a simulated notification failure.
+
+```sh
+python3 -I examples/referral-intake-check.py -v
+```
+
+The seven checks cover missing contact permission, a blank submission key, duplicate taps, separate sharing permission, a changed request using the old key, an unavailable notification service, and rollback if the pending notice cannot be stored. In a site preview, submit one labeled fictional request with sharing off and confirm the receipt, one private inbox row and one owner notification in a test inbox. Repeat with notification delivery disabled and check that the saved request and pending notice remain visible to staff. Exercise the existing cart with the site's checkout test tools. Keep provider dispatch off while the owner reviews the sharing rules.
+
 ## Try the workflow in a browser
 
 Open the sample, run the fictional enquiry and choose Replay. Check that you still see one record and one reply draft awaiting approval. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry).
