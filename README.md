@@ -178,6 +178,8 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 [Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
 
+[Preview a sample bookmark in KeepFinding](https://keepfind.ing/save?utm_source=github&utm_medium=readme&utm_campaign=keepfinding-first-save#data=%7B%22urls%22%3A%5B%22https%3A%2F%2Fkeepfind.ing%2Fextension%3Fexample%3Dgithub-first-save%22%5D%2C%22title%22%3A%22Save%20to%20KeepFinding%20for%20Chrome%22%7D) while signed out of KeepFinding. Choose **Save link**, then **Open All saved**. Reload the list, open the Chrome save guide, and choose **Read here**. The free guest library stays available in the same browser.
+
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
 Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [check bookmarks with the same title](examples/keepfinding-import-dates.md#check-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
