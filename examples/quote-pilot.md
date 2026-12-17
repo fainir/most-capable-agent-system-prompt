@@ -2,6 +2,12 @@
 
 Use the [quote pilot workbook](quote-pilot.xlsx) when an operator prices jobs by hand. Start with the operator’s existing requests, then record the new referral requests in a second 14-day window. Give each operator a private copy. [WASTR pilot brief](https://github.com/wastr-as/wastr-learning-loop/issues/139).
 
+## Rehearse the handoff with fictional details
+
+[Download the browser rehearsal](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/quote-handoff-2026-12-17/quote-handoff.html) and open it locally. Select **Clearing** or **Moving**, choose **Fill with example details**, and preview the operator handoff. On Moving, clear the drop-off address to see the required field block an incomplete request. Switch back to Clearing to see the extra stop disappear.
+
+The [rehearsal](quote-handoff.html) exports a sample record with status `quote_requested` and route planning on hold. You can select several sample photos to check the count. The HTML runs offline. Before piloting with real customers, test that your staging app stores the request, delivers attachments to the right operator, and keeps pending quotes out of the route queue.
+
 ## Log one request
 
 1. In **Summary**, set the first day of each window. Enter the dates in the operator’s local time.

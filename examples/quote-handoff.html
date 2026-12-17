@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Quote handoff rehearsal</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 100%/1.55 system-ui, sans-serif;
+    color: #182d26;
+    background: #f3f6f1;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  main { max-width: 55rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+  header { padding: 0 0 1.4rem; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.85rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -.035em; }
+  h2 { font-size: 1.35rem; line-height: 1.3; }
+  p { margin-top: .55rem; }
+  .hint { color: #455b51; font-size: .92rem; }
+  form, .handoff {
+    padding: clamp(1rem, 3.2vw, 1.8rem);
+    background: #fff;
+    border: 1px solid #c0cec4;
+    border-radius: .95rem;
+  }
+  fieldset { min-inline-size: 0; border: 0; padding: 0; margin: 0 0 1.35rem; }
+  legend { padding: 0 0 .45rem; font-weight: 750; font-size: 1.15rem; }
+  .fields { display: grid; gap: .8rem 1rem; }
+  .fields > * { min-width: 0; }
+  @media (min-width: 37rem) {
+    .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .full { grid-column: 1 / -1; }
+  }
+  label { display: block; font-weight: 600; }
+  input, select, textarea, button { font: inherit; }
+  input:not([type="checkbox"]), select, textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin-top: .2rem;
+    padding: .45rem .6rem;
+    border: 1px solid #84998b;
+    border-radius: .44rem;
+    background: #fff;
+    color: inherit;
+  }
+  input[type="file"] { font-size: .9rem; }
+  textarea { resize: vertical; }
+  .checkbox { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+  .checkbox input { margin: 0; width: 1.15rem; height: 1.15rem; accent-color: #174b38; }
+  .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .7rem; }
+  button {
+    min-height: 2.75rem;
+    border: 1px solid #174b38;
+    border-radius: .45rem;
+    padding: .5rem .85rem;
+    background: #174b38;
+    color: #fff;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  button:hover { background: #103c2b; }
+  button.secondary { color: #174b38; background: #eaf2eb; }
+  button.secondary:hover { background: #d9e9dc; }
+  :focus-visible { outline: 3px solid #2d7958; outline-offset: 3px; }
+  .handoff { margin-top: 1rem; border-top: .3rem solid #2d7958; }
+  dl { display: grid; grid-template-columns: minmax(5.2rem, 1fr) minmax(0, 3fr); gap: .5rem 1rem; }
+  dt { font-weight: 650; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  a { color: #174b38; text-underline-offset: .18em; }
+  footer { margin-top: 1.25rem; }
+</style>
+<main>
+  <header>
+    <h1>Quote handoff rehearsal</h1>
+    <p>Try the customer form and see what a clearing or moving operator needs to prepare a quote.</p>
+    <p class="hint">Use fictional details. Your draft stays in this tab unless you download it.</p>
+    <div class="actions">
+      <button type="button" id="example" class="secondary">Fill with example details</button>
+    </div>
+  </header>
+
+  <form id="quote" autocomplete="off">
+    <fieldset>
+      <legend>Job details</legend>
+      <div class="fields">
+        <label>Service
+          <select name="service">
+            <option value="rydding">Clearing (Rydding)</option>
+            <option value="flytt">Moving (Flytt)</option>
+          </select>
+        </label>
+        <label>Approximate volume
+          <select name="volume">
+            <option>A few items</option>
+            <option>About one car or trailer load</option>
+            <option>More than one car or trailer load</option>
+          </select>
+        </label>
+        <label>Category
+          <select name="category">
+            <option>Furniture</option>
+            <option>Boxes and household items</option>
+            <option>Mixed household contents</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="full">What needs to be moved or cleared?
+          <textarea name="description" rows="2" maxlength="500" required></textarea>
+        </label>
+        <label class="checkbox"><input name="carrying" type="checkbox"> Help carrying</label>
+        <label class="checkbox"><input name="packing" type="checkbox"> Help packing</label>
+        <label class="checkbox full" id="removal" hidden><input name="removeWaste" type="checkbox" disabled> Take away waste during the move</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Pickup access</legend>
+      <div class="fields">
+        <label class="full">Pickup address <input name="pickupAddress" maxlength="180" required></label>
+        <label>Pickup floor <input name="pickupFloor" maxlength="45" required></label>
+        <label>Pickup lift
+          <select name="pickupLift"><option>No</option><option>Yes</option><option>Unsure</option></select>
+        </label>
+        <label>Pickup distance from parking
+          <select name="pickupParking">
+            <option>Under 10 metres</option><option>10 to 30 metres</option><option>Over 30 metres</option><option>Unsure</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset id="dropoff" hidden disabled>
+      <legend>Drop-off access</legend>
+      <div class="fields">
+        <label class="full">Drop-off address <input name="dropoffAddress" maxlength="180" required></label>
+        <label>Drop-off floor <input name="dropoffFloor" maxlength="45" required></label>
+        <label>Drop-off lift
+          <select name="dropoffLift"><option>No</option><option>Yes</option><option>Unsure</option></select>
+        </label>
+        <label>Drop-off distance from parking
+          <select name="dropoffParking">
+            <option>Under 10 metres</option><option>10 to 30 metres</option><option>Over 30 metres</option><option>Unsure</option>
+          </select>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Contact and timing</legend>
+      <div class="fields">
+        <label>Name <input name="customerName" maxlength="100" required></label>
+        <label>Phone <input name="phone" type="tel" maxlength="32" required></label>
+        <label>Email (optional) <input name="email" type="email" maxlength="160"></label>
+        <label>Preferred date (optional) <input name="date" type="date"></label>
+        <label class="checkbox full"><input name="flexible" type="checkbox"> The date is flexible</label>
+        <label class="full">Sample photos (optional)
+          <input name="photos" type="file" accept="image/*" multiple aria-describedby="photo-hint">
+        </label>
+        <p class="hint full" id="photo-hint">The preview includes the number of selected files. Image contents stay on your device.</p>
+      </div>
+    </fieldset>
+
+    <button type="submit">Preview operator handoff</button>
+  </form>
+
+  <section class="handoff" id="handoff" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">Operator handoff preview</h2>
+    <p>The operator would contact the customer to confirm the scope and price. Route planning stays on hold until a price is agreed.</p>
+    <dl id="details"></dl>
+    <button type="button" id="download">Download sample JSON</button>
+  </section>
+
+  <footer class="hint">
+    <a href="https://aiyourwork.chat/services?utm_source=github&amp;utm_medium=example&amp;utm_campaign=quote-intake-pilot&amp;utm_content=wastr-handoff#implementation-request" target="_blank" rel="noopener noreferrer">Ask AI Your Work about implementing this flow</a>
+  </footer>
+</main>
+<script>
+  const form = document.querySelector('#quote');
+  const dropoff = document.querySelector('#dropoff');
+  const removal = document.querySelector('#removal');
+  const handoff = document.querySelector('#handoff');
+  const details = document.querySelector('#details');
+  const field = name => form.elements.namedItem(name);
+  const isMoving = () => field('service').value === 'flytt';
+  let request;
+
+  function updateService() {
+    dropoff.hidden = dropoff.disabled = !isMoving();
+    removal.hidden = field('removeWaste').disabled = !isMoving();
+  }
+
+  if (new URLSearchParams(location.search).get('service') === 'flytt') {
+    field('service').value = 'flytt';
+  }
+  updateService();
+  field('service').addEventListener('change', updateService);
+
+  function hideHandoff() {
+    request = undefined;
+    handoff.hidden = true;
+  }
+
+  form.addEventListener('input', hideHandoff);
+  form.addEventListener('change', hideHandoff);
+
+  document.querySelector('#example').addEventListener('click', () => {
+    const example = {
+      category: 'Furniture',
+      volume: 'About one car or trailer load',
+      description: 'One sofa, a dining table and four chairs. The table legs are already removed.',
+      pickupAddress: 'Sample Street 12, Oslo',
+      pickupFloor: '2',
+      pickupLift: 'No',
+      pickupParking: '10 to 30 metres',
+      dropoffAddress: 'Example Lane 4, Oslo',
+      dropoffFloor: '1',
+      dropoffLift: 'Yes',
+      dropoffParking: 'Under 10 metres',
+      customerName: 'Demo Customer',
+      phone: '+1 202-555-0143',
+      email: 'customer@example.test',
+      date: ''
+    };
+    for (const [name, value] of Object.entries(example)) {
+      field(name).value = value;
+    }
+    field('carrying').checked = true;
+    field('packing').checked = false;
+    field('removeWaste').checked = false;
+    field('flexible').checked = true;
+    field('photos').value = '';
+    hideHandoff();
+    field('service').focus();
+  });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    for (const control of form.querySelectorAll('[required]:enabled')) {
+      control.value = control.value.trim();
+    }
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+    const value = name => (values.get(name) || '').trim();
+    const access = prefix => ({
+      address: value(prefix + 'Address'),
+      floor: value(prefix + 'Floor'),
+      lift: value(prefix + 'Lift'),
+      parkingDistance: value(prefix + 'Parking')
+    });
+    const previewAccess = stop => [stop.address, 'floor ' + stop.floor, 'lift: ' + stop.lift, stop.parkingDistance + ' from parking'].join(' · ');
+    request = {
+      status: 'quote_requested',
+      routePlanningEligible: false,
+      service: value('service'),
+      job: {
+        category: value('category'),
+        description: value('description'),
+        volume: value('volume'),
+        carrying: values.has('carrying'),
+        packing: values.has('packing')
+      },
+      pickup: access('pickup'),
+      contact: { name: value('customerName'), phone: value('phone'), email: value('email') },
+      timing: { preferredDate: value('date') || null, flexible: values.has('flexible') },
+      samplePhotoCount: field('photos').files.length
+    };
+    if (isMoving()) {
+      request.dropoff = access('dropoff');
+      request.job.removeWaste = values.has('removeWaste');
+    }
+
+    const rows = [
+      ['Status', 'Quote requested'],
+      ['Service', field('service').selectedOptions[0].textContent],
+      ['Job', [request.job.category, request.job.volume, request.job.description].join(' · ')],
+      ['Extra help', [
+        request.job.carrying && 'Carrying',
+        request.job.packing && 'Packing',
+        request.job.removeWaste && 'Waste removal'
+      ].filter(Boolean).join(', ') || 'None requested'],
+      ['Pickup', previewAccess(request.pickup)]
+    ];
+    if (request.dropoff) rows.push(['Drop-off', previewAccess(request.dropoff)]);
+    rows.push(
+      ['Contact', [request.contact.name, request.contact.phone, request.contact.email].filter(Boolean).join(' · ')],
+      ['Timing', [request.timing.preferredDate || 'No preferred date', request.timing.flexible && 'Flexible'].filter(Boolean).join(' · ')],
+      ['Sample photos', String(request.samplePhotoCount)]
+    );
+
+    details.replaceChildren();
+    for (const [label, value] of rows) {
+      const term = document.createElement('dt');
+      const definition = document.createElement('dd');
+      term.textContent = label;
+      definition.textContent = value;
+      details.append(term, definition);
+    }
+    handoff.hidden = false;
+    document.querySelector('#result-title').focus();
+  });
+
+  document.querySelector('#download').addEventListener('click', () => {
+    const file = new Blob([JSON.stringify(request, null, 2) + '\n'], { type: 'application/json' });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'sample-quote-request.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>
+</html>
