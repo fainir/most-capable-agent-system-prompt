@@ -178,7 +178,7 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 [See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
 
-[Remix Enchanted Forest](https://open-world.gg/play/remix-from-agent-guide) to try a small edit when an included attempt is available. [Save your version and come back to it](examples/openworld-first-play.md#remix-and-return-to-a-saved-game).
+Can you land on a rooftop with half the usual jump height? [Remix Enchanted Forest](https://open-world.gg/play/remix-from-agent-guide), change one rule and try it. [Save your version and come back to it](examples/openworld-first-play.md#remix-and-return-to-a-saved-game).
 
 [Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
 

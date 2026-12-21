@@ -91,9 +91,9 @@ Open the live demo to see the normal loading and Start states. [Live OpenWorld g
 
 ## Remix and return to a saved game
 
-1. [Open Enchanted Forest in Remix](https://open-world.gg/play/remix-from-agent-guide). With an included attempt available, choose **Write your own** and try one small change, such as “Make the sky lavender at dusk.”
-2. After a successful edit, the new version opens automatically. Choose **Edit Game**, then **Versions**, to find your saved game. The original public game is still available.
-3. In the same browser, try another public game from **Store**. Choose **Edit Game**, **Versions**, then **Return to saved game**. On a later visit, open [OpenWorld](https://open-world.gg/) in the same browser and make another small change to the saved version.
+1. [Open Enchanted Forest in Remix](https://open-world.gg/play/remix-from-agent-guide). If you have an included edit left, choose **Write your own**. Try “Halve the jump height. Keep the rest of the controls the same.” Each attempt counts, even if it fails.
+2. A successful edit opens your copy. Pick a roof and see if you can land on it. Check that moving and turning still work. If you want to share your version, challenge a friend to reach the same roof.
+3. Try another public game from **Store**. If the editor is closed, tap the pencil at the top right. In **Edit Game**, choose **Versions**, then **Return to saved game**. On a later visit, open [OpenWorld](https://open-world.gg/) in the same browser and make another small change to the saved version.
 
 ## Play Hangar Lake Resort
 
