@@ -126,6 +126,8 @@ In a new project folder, paste the system prompt into your coding agent. Then [t
 
 Once that check passes, [try a second export in a fresh session](examples/csv-exact-row-check.md#second-export). It adds a blank status and checks that the row is kept for review.
 
+[Check a release note with Agent Harness](https://github.com/fainir/agent-harness/blob/main/examples/release-notes-check.md). Start with a missing line and a check that exits with status `1`. Add the line, verify that the same check exits with `0`, and try a different release note in a fresh session.
+
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
@@ -160,7 +162,7 @@ Once that check passes, [try a second export in a fresh session](examples/csv-ex
 
 ### Try a prompt regression offline
 
-[Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. Run the same three cases against two sets of saved model replies. The baseline passes all three. The changed replies fail two and return exit code `1`. The stub runs locally without an API key.
+Would a parser that expects exactly `ok` accept `OK.`? [Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. The saved baseline passes all three cases. The changed replies fail two and exit with status `1`. In the second failure, `555-867-5309` becomes `Sure! Try (555) 867-5309.`, which breaks the required dashed format. Both runs use a local stub without an API key.
 
 Try the [free Python interview question in your browser](https://hiredin60.com/lessons/117/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-ai-code-practice). Predict the result, then reveal the counterexample to an AI edit that sorts the items. The [54-second walkthrough](https://youtu.be/frJjFcm0njk) shows the same case.
 
