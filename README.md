@@ -178,6 +178,8 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 [See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
 
+[Remix Enchanted Forest](https://open-world.gg/play/remix-from-agent-guide) to try a small edit when an included attempt is available. [Save your version and come back to it](examples/openworld-first-play.md#remix-and-return-to-a-saved-game).
+
 [Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
 
 [Preview a sample bookmark in KeepFinding](https://keepfind.ing/save?utm_source=github&utm_medium=readme&utm_campaign=keepfinding-first-save#data=%7B%22urls%22%3A%5B%22https%3A%2F%2Fkeepfind.ing%2Fextension%3Fexample%3Dgithub-first-save%22%5D%2C%22title%22%3A%22Save%20to%20KeepFinding%20for%20Chrome%22%7D) while signed out of KeepFinding. Choose **Save link**, then **Open All saved**. Reload the list, open the Chrome save guide, and choose **Read here**. The free guest library stays available in the same browser.

@@ -89,6 +89,12 @@ The full check also holds the module request open to verify that **Loading game�
 
 Open the live demo to see the normal loading and Start states. [Live OpenWorld game](https://open-world.gg/?utm_source=github&utm_medium=readme&utm_campaign=openworld-first-play)
 
+## Remix and return to a saved game
+
+1. [Open Enchanted Forest in Remix](https://open-world.gg/play/remix-from-agent-guide). With an included attempt available, choose **Write your own** and try one small change, such as “Make the sky lavender at dusk.”
+2. After a successful edit, the new version opens automatically. Choose **Edit Game**, then **Versions**, to find your saved game. The original public game is still available.
+3. In the same browser, try another public game from **Store**. Choose **Edit Game**, **Versions**, then **Return to saved game**. On a later visit, open [OpenWorld](https://open-world.gg/) in the same browser and make another small change to the saved version.
+
 ## Play Hangar Lake Resort
 
 Open [Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide) and choose **Play the resort**. On a phone, turn it sideways for the movement controls. Select **Go outside** to explore beyond the house.
