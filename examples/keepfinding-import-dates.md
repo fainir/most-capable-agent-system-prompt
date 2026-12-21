@@ -48,7 +48,7 @@ The [two-guide sample](browser-bookmark-two-export-guides.html) contains Chrome�
 
 1. Download the sample HTML using GitHub’s **Download raw file** button or the phone’s **Edit and raw actions** menu. Open the [bookmark importer](https://keepfind.ing/?import=1&utm_source=github&utm_medium=readme&utm_campaign=keepfinding-bookmark-reopen) in a regular browser window where you’re signed out of KeepFinding.
 2. Choose the sample file. When the preview shows **2 links · read as browser bookmarks**, choose **Import 2 links** and close Settings.
-3. Reload, then open **All saved** to find the two bookmarks named **Export bookmarks**. Choose the card from `support.mozilla.org` and select **Open original** for the Firefox instructions. The `support.google.com` card leads to the Chrome instructions.
+3. Reload. If Settings opens again, close it. In **All saved**, find the two bookmarks named **Export bookmarks**. Choose the card from `support.mozilla.org` and select **Open original** for the Firefox instructions. The `support.google.com` card leads to the Chrome instructions.
 4. When you need the instructions again, reopen the same guest library in that browser and choose the bookmark by its domain.
 
 ## Check localized bookmark folders
