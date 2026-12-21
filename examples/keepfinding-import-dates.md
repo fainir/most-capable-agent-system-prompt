@@ -42,6 +42,15 @@ Omux merged its [single-bookmark removal fix](https://github.com/Omnix-hq/omux/p
 
 Use the same preview to check the link count in an export from your own browser before importing.
 
+### Save and reopen two bookmarks with the same title
+
+The [two-guide sample](browser-bookmark-two-export-guides.html) links to the official Chrome and Firefox instructions. Both bookmarks are named **Export bookmarks**, with a different destination for each browser.
+
+1. Open the sample on GitHub. On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. Open the [bookmark importer](https://keepfind.ing/?import=1&utm_source=github&utm_medium=readme&utm_campaign=keepfinding-bookmark-reopen) in a regular browser window where you’re signed out of KeepFinding.
+2. Choose the sample file. When the preview shows **2 links · read as browser bookmarks**, choose **Import 2 links** and close Settings.
+3. Reload. If Settings opens again, close it. In **All saved**, find the two bookmarks named **Export bookmarks**. Choose the card from `support.mozilla.org` and select **Open original** for the Firefox instructions. The `support.google.com` card leads to the Chrome instructions.
+4. When you need the instructions again, reopen the same guest library in that browser and choose the bookmark by its domain.
+
 ## Check localized bookmark folders
 
 These two synthetic HTML files match folder markers used by Chrome and Firefox. They use translated browser container names and contain only fictional bookmarks.

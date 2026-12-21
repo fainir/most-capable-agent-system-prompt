@@ -186,7 +186,7 @@ Can you land on a rooftop with half the usual jump height? [Remix Enchanted Fore
 
 To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
 
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [check bookmarks with the same title](examples/keepfinding-import-dates.md#check-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
+Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [save and reopen two bookmarks with the same title](examples/keepfinding-import-dates.md#save-and-reopen-two-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
 
 ## How to use it
 
