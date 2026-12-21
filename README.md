@@ -148,15 +148,21 @@ Once that check passes, [try a second export in a fresh session](examples/csv-ex
 
 [Build a cited Markdown wiki with Plainer](https://github.com/fainir/plainer-code/blob/main/plugins/plainer-files/skills/plainer-static-wiki/SKILL.md#try-the-fictional-case). Use two fictional source notes to check that the compiled page cites both the current and the earlier opening rule.
 
+[Find an answer in a linked Markdown note](https://github.com/fainir/recall#try-it-with-sample-notes). With Node.js 18+ and Recall’s 0.3.1 GitHub preview, run `review` to find the test instruction in a linked fictional note. The exercise checks that a fictional credential is masked and every sample file stays unchanged. On another day, run `handoff` to check the release owner in a different pair of notes.
+
 [Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note. For a board-shaped example, [import a fictional board snapshot and check that a fresh client read sees a later edit](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
 
 [Compare social posts by landing visits and WhatsApp opens](examples/betterloop-social-post-counts.md). Try three tagged links and verify the two event counts before reading a weekly report.
+
+[Check how extra reads affect an R2 archive bill](examples/r2-read-cost-check.md). Double read requests and retrieved data for the same archive, then verify which storage class costs less under both published Standard rates.
 
 [Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
 
 [Storyboard a 15-second browser launch ad](examples/vidgen-browser-launch-storyboard.md). Start with three original shots, check a match cut from morning to evening, and estimate an optional render.
 
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
+
+[Check a read permission with a fictional account](https://github.com/fainir/account-access#try-one-permission-in-a-controlled-demo). The local demo returns `COMPLETED` for the balance summary and `DENIED` for the details request, with zero extra provider reads. Repeat from a fresh terminal to start with a new fictional account.
 
 **Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
 
