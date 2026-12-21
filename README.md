@@ -172,6 +172,8 @@ For Git interview practice, [try the free lost-commit recovery exercise](https:/
 
 ### Test the first click in a browser
 
+[Try Ahoyo’s dice starter](https://ahoyo.app/create-bot/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ahoyo-dice). Choose **Roll a six-sided die** and check that a result appears before signup. Choose **Start with a dice bot** to open signup for that starter.
+
 [Play Enchanted Forest](https://open-world.gg/play/from-agent-guide). Choose **Tap to play** on a phone or **Start game** on desktop.
 
 [See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
