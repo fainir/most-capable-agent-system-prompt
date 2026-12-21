@@ -4,7 +4,7 @@
 
 A copy-paste system prompt for people who use coding agents like Claude Code, Codex, or Cursor: paste it in, and your agent starts building a durable, self-improving agent system for general computer work.
 
-**Try a first task.** [Clean up a six-row CSV](examples/verified-first-task.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
+**Try a first task.** [Clean up a six-row CSV](examples/csv-exact-row-check.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
 
 > **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
 
@@ -122,9 +122,9 @@ On Linux, replace `| LANG=en_US.UTF-8 pbcopy` with `| xclip -selection clipboard
 
 ### Try one task with a check
 
-In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/verified-first-task.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
+In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/csv-exact-row-check.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
 
-Once that check passes, [try a second export in a fresh session](examples/verified-first-task.md#check-the-next-export). It adds a blank status and checks that the row is kept for review.
+Once that check passes, [try a second export in a fresh session](examples/csv-exact-row-check.md#second-export). It adds a blank status and checks that the row is kept for review.
 
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
