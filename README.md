@@ -174,6 +174,8 @@ Try the [free Python interview question in your browser](https://hiredin60.com/l
 
 [Try the free React Reset exercise](https://hiredin60.com/lessons/090/#react-state-practice) to test whether a filter toggle and results badge share the same state.
 
+If an agent uses breadth-first search on a weighted grid, its route can take the fewest moves and still cost more. In the [free weighted-maze exercise](https://hiredin60.com/lessons/154/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-weighted-maze#maze-path-practice), predict both routes before revealing the answers. Use the second grid to check the same distinction on a new input.
+
 For Git interview practice, [try the free lost-commit recovery exercise](https://hiredin60.com/lessons/159/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-git-recovery#git-recovery-title). Find the commit with `git reflog --oneline` and inspect it with `git show <commit>`. Create a rescue branch with `git branch recovered-work <commit>` to keep the commit reachable while leaving your current branch and working tree intact.
 
 [Preview the free sample PDF](https://hiredin60.com/quick-review-sample.pdf). For more Git undo and interview practice, [open the $12 Interview Quick Review Pack checkout](https://fainir.gumroad.com/l/rbzbacf?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-git-review-pack).
