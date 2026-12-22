@@ -128,6 +128,8 @@ Once that check passes, [try a second export in a fresh session](examples/csv-ex
 
 [Check a release note with Agent Harness](https://github.com/fainir/agent-harness/blob/main/examples/release-notes-check.md). Start with a missing line and a check that exits with status `1`. Add the line, verify that the same check exits with `0`, and try a different release note in a fresh session.
 
+[Try a two-branch handoff with Standup](https://github.com/fainir/standup#try-two-branches-with-local-output). Copy the sample shell block and insert `git log --oneline main` just before the `npx` line. The log omits the unmerged invoice export. Standup's local summary puts the export under **Yesterday** and the totals check under **Today**.
+
 [Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
 [Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
