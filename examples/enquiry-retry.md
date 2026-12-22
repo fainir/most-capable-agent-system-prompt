@@ -32,7 +32,7 @@ The four checks cover a connection that opens without greeting, recovery with a 
 
 ### A real contact-form recovery check
 
-Tiledash’s maintainer reported two lost enquiries after SMTP failed. On December 22, 2026, the maintainer reported that the fix on `main` saves each message before attempting mail. In the failing-mail test, staff could still find the saved message with an unsent notification status. The fix was still awaiting release when the maintainer reported eight passing contact-form tests. [Tiledash’s report](https://github.com/tiledash/tiledash/issues/48#issuecomment-7939228635).
+Tiledash’s maintainer reported two lost enquiries after SMTP failed. The December 22, 2026 release saves each message before attempting mail. In the failing-mail test, staff could still find the saved message with its notification marked unsent. The maintainer reported eight passing contact-form tests. [Tiledash’s release notes](https://tiledash.app/changelog#v26.37.1) · [Maintainer’s test report](https://github.com/tiledash/tiledash/issues/48#issuecomment-7939228635).
 
 For your own staging check, submit one fictional enquiry while the test mail server stalls before its greeting. Confirm one saved reference with a pending notification. Restore mail, retry that notification through your staging retry path, and confirm one receipt for the same reference in the test inbox.
 
