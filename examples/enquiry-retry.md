@@ -30,6 +30,12 @@ python3 -I examples/smtp-enquiry-recovery.py -v
 
 The four checks cover a connection that opens without greeting, recovery with a new database connection, a temporary `451` reply after DATA, a missing acknowledgement after acceptance, and keeping one enquiry on a repeated request. In staging, use a test inbox and confirm staff can find the saved message while notifications are down. When the first attempt never reached SMTP, the same test should show one notification after recovery.
 
+### A real contact-form recovery check
+
+Tiledash’s maintainer reported two lost enquiries after SMTP failed. On December 22, 2026, the maintainer reported that the fix on `main` saves each message before attempting mail. In the failing-mail test, staff could still find the saved message with an unsent notification status. The fix was still awaiting release when the maintainer reported eight passing contact-form tests. [Tiledash’s report](https://github.com/tiledash/tiledash/issues/48#issuecomment-7939228635).
+
+For your own staging check, submit one fictional enquiry while the test mail server stalls before its greeting. Confirm one saved reference with a pending notification. Restore mail, retry that notification through your staging retry path, and confirm one receipt for the same reference in the test inbox.
+
 ## Reject blank required text
 
 Native `required` catches an empty input. A name that contains only spaces or a message that contains only line breaks can still pass that check. For a required text input or textarea, use `value.trim() === ''` to decide whether its content is missing. Run the check before constructing the request. Show the field’s error, focus the first invalid control and preserve every answer the visitor entered. [MDN on required fields](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/required).
