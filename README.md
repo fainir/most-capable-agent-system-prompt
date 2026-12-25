@@ -18,6 +18,18 @@ Left alone, most agent sessions forget everything between runs, call work done w
 2. Start your agent in an empty folder (or in the repo you want it to extend) and paste the prompt as your first message. It works with [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://openai.com/codex), [Cursor](https://cursor.com), [Antigravity](https://antigravity.google), [OpenClaw](https://github.com/openclaw/openclaw), [OpenCode](https://opencode.ai), [OpenHands](https://github.com/OpenHands/OpenHands), the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), or any similar agent that can read and write files and run commands.
 3. Answer the few questions it asks. Then it starts building.
 
+### The short version
+
+The full prompt builds a whole system and is too long for an instructions file. For the working rules alone, add the [short version](short/AGENTS.md) to your project. It has 74 lines, so it fits in `AGENTS.md` and in `CLAUDE.md`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/fainir/most-capable-agent-system-prompt/main/short/AGENTS.md >> AGENTS.md
+```
+
+Then fill in its last section: your commands, what not to touch, and what is done differently in your project. Codex, Cursor and [Claude Code 2.1.277 or later](https://code.claude.com/docs/en/memory#agents-md) read `AGENTS.md` by themselves. If the project also has a `CLAUDE.md`, add the line `@AGENTS.md` to it.
+
+### Your first task
+
 New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md) as its first task and check the three rows it should return.
 
 ## What the prompt tells your agent to do
@@ -53,7 +65,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 | --- | --- | --- |
 | **First message** (recommended) | Paste it as the first message of a fresh session. From a saved file: `claude "$(cat prompt.md)"` or `codex "$(cat prompt.md)"`. | Simplest, and works in any agent. It is a one-time bootstrap: the prompt tells the agent to write a short operating summary and project files, and those carry the work into later sessions. |
 | **System prompt** | Claude Code: `claude --append-system-prompt-file prompt.md`. Agent SDK or API: pass it as the system prompt. | Stays in force for the whole session, but is sent with every request. In Claude Code, use `--append-system-prompt-file` rather than `--system-prompt-file`, which replaces Claude Code's built-in instructions. |
-| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Save it as the project's instructions file. | Loaded into every session, and far longer than these files usually are. Claude Code suggests keeping `CLAUDE.md` under 200 lines. Codex reads only the first 32 KiB of `AGENTS.md` by default and this prompt is about 108 KiB, so raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`. The prompt also tells the agent to write its own `AGENTS.md`, so keep a copy elsewhere. |
+| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Use the [short version](#the-short-version). | Loaded into every session, so it should be short. Claude Code suggests keeping `CLAUDE.md` under 200 lines and warns when it is over 40,000 characters. Codex reads only the first 32 KiB of `AGENTS.md` by default. The full prompt is about 108 KiB. If you still want all of it there, raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`, and keep a copy elsewhere, because the prompt tells the agent to write its own `AGENTS.md`. |
 
 ### Harness wrapper or from scratch
 
@@ -81,7 +93,7 @@ It is plain text with no tool-specific syntax, so it works with any agent that c
 The target system is ambitious, and the prompt says so up front. To keep the length from getting lost during long runs, it tells the agent to read the core sections first, write a compact operating summary for itself, and re-read that summary as it works.
 
 **Can I trim it?**
-Yes. The prompt's `READER CONTRACT` names the core sections: `NON-NEGOTIABLE DESIGN BETS`, `RELIABILITY MATH AND HARNESS ENGINEERING`, `RECOMMENDED DEFAULT IMPLEMENTATION CHOICES`, `BUILD ORDER`, `FIRST MILESTONE DEFINITION`, `NON-NEGOTIABLE RULES`, and `INITIAL ACTIONS YOU MUST TAKE NOW`. Keep those. Good candidates to cut are the interface sections (`END-USER INTERFACE DOCTRINE` through `INTERFACE SUCCESS CRITERIA`) if you do not need a UI yet, the company or science sections if they do not apply to you, and the reference list (`RESEARCH-INFORMED SYSTEMS TO STUDY AND STEAL FROM` through `CROSS-CUTTING META-LESSONS FROM THE ECOSYSTEM`).
+There is a [short version](#the-short-version) for everyday work. To cut the full prompt yourself, start from its map: the prompt's `READER CONTRACT` names the core sections: `NON-NEGOTIABLE DESIGN BETS`, `RELIABILITY MATH AND HARNESS ENGINEERING`, `RECOMMENDED DEFAULT IMPLEMENTATION CHOICES`, `BUILD ORDER`, `FIRST MILESTONE DEFINITION`, `NON-NEGOTIABLE RULES`, and `INITIAL ACTIONS YOU MUST TAKE NOW`. Keep those. Good candidates to cut are the interface sections (`END-USER INTERFACE DOCTRINE` through `INTERFACE SUCCESS CRITERIA`) if you do not need a UI yet, the company or science sections if they do not apply to you, and the reference list (`RESEARCH-INFORMED SYSTEMS TO STUDY AND STEAL FROM` through `CROSS-CUTTING META-LESSONS FROM THE ECOSYSTEM`).
 
 **How do I customize it?**
 Leave the prompt as is and add a short block of your own after it. That way you can drop in a newer version of the prompt later without redoing your edits. For example:
