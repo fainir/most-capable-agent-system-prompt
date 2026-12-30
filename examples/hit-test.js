@@ -85,6 +85,7 @@
 
   // Layouts break at the edges of a breakpoint, so test 320, 375 and both sides of the widths in the page's media queries.
   globalThis.widthsToTest = ({ min = 320, max = 1440 } = {}) => {
+    if (!(min > 0 && min <= max && max < Infinity)) throw new RangeError("widthsToTest needs 0 < min <= max");
     const widths = new Set([min]);
     const add = (w) => { if (w >= min && w <= max) widths.add(w); };
     add(375);

@@ -50,6 +50,9 @@ test("the checker finds the overlap, and only where it is", async () => {
   const page = await open(`${example}?layout=overlap`);
   assert.deepEqual(await page.evaluate(() => widthsToTest()), [320, 359, 360, 361, 375]);
   assert.deepEqual(await page.evaluate(() => widthsToTest({ min: 280, max: 360 })), [280, 359, 360]);
+  for (const limits of ["{ min: 400, max: 320 }", "{ min: null }", "{ min: NaN }", "{ max: Infinity }"]) {
+    await assert.rejects(page.evaluate(`widthsToTest(${limits})`), /needs 0 < min <= max/);
+  }
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 568 });
     assert.deepEqual(await page.evaluate(() => coveredControls()), [
