@@ -22,6 +22,8 @@ Once that check passes, [try a second export in a fresh session](csv-exact-row-c
 
 [Try a two-branch handoff with Standup](https://github.com/fainir/standup#try-two-branches-with-local-output). Copy the sample shell block and insert `git log --oneline main` just before the `npx` line. The log omits the unmerged invoice export. Standup's local summary puts the export under **Yesterday** and the totals check under **Today**.
 
+[Find the buttons that cannot be pressed](plainer-toolbar-hit-test.md). A button can look fine while its neighbor gets the tap, and an agent that clicks from a script does not notice. Run one script on your own page to list them.
+
 [Check a cart quantity change with a coding agent](cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
 
 [Catch inflated order counts in a SQL report](sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
@@ -100,7 +102,7 @@ I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) add
 
 On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-note?utm_source=github&utm_medium=readme&utm_campaign=plainer-ipad-agent-guide). Save one line and reopen the note from **Drive** after a reload. [Get Plainer for iPad on the App Store](https://apps.apple.com/app/plainer-notes-and-planning/id6835037562?platform=ipad). In the installed app, [follow the first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
 
-**Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
+**Test a toolbar at 320 pixels.** [See a tap reach the wrong button](plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
 
 **Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](plainer-meeting-notes.md) before using the prompt on team notes.
 
