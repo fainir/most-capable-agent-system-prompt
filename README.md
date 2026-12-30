@@ -73,7 +73,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 | --- | --- | --- |
 | **First message** (recommended) | Paste it as the first message of a fresh session. From a saved file: `claude "$(cat prompt.md)"` or `codex "$(cat prompt.md)"`. | Simplest, and works in any agent. It is a one-time bootstrap: the prompt tells the agent to write a short operating summary and project files, and those carry the work into later sessions. |
 | **System prompt** | Claude Code: `claude --append-system-prompt-file prompt.md`. Agent SDK or API: pass it as the system prompt. | Stays in force for the whole session, but is sent with every request. In Claude Code, use `--append-system-prompt-file` rather than `--system-prompt-file`, which replaces Claude Code's built-in instructions. |
-| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Use the [short version](#the-short-version). | Loaded into every session, so it should be short. Claude Code suggests keeping `CLAUDE.md` under 200 lines and warns when it is over 40,000 characters. Codex reads only the first 32 KiB of `AGENTS.md` by default. The full prompt is about 108 KiB. If you still want all of it there, raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`, and keep a copy elsewhere, because the prompt tells the agent to write its own `AGENTS.md`. |
+| **Instructions file** (`CLAUDE.md` or `AGENTS.md`) | Use the [short version](#the-short-version). | Loaded into every session, so it should be short. Claude Code suggests keeping `CLAUDE.md` under 200 lines and warns when it is over 40,000 characters. Codex reads only the first 32 KiB of `AGENTS.md` by default. The full prompt is about 109 KiB. If you still want all of it there, raise `project_doc_max_bytes` (for example to `131072`) in `~/.codex/config.toml`, and keep a copy elsewhere, because the prompt tells the agent to write its own `AGENTS.md`. |
 
 ### Harness wrapper or from scratch
 
@@ -86,7 +86,7 @@ To choose, add a line after the prompt, for example `Use harness-wrapper mode ar
 
 ## What to expect
 
-- **It is long.** About 2,950 lines, 16,800 words, and 111,000 characters: roughly 23,000 tokens with OpenAI's tokenizers (measured with `tiktoken`), and other tokenizers, such as Claude's, may count more. That fits easily in a modern context window, but as a system prompt or instructions file it is sent with every request (prompt caching helps).
+- **It is long.** About 2,950 lines, 16,900 words, and 112,000 characters: roughly 23,000 tokens with OpenAI's tokenizers (measured with `tiktoken`), and other tokenizers, such as Claude's, may count more. That fits easily in a modern context window, but as a system prompt or instructions file it is sent with every request (prompt caching helps).
 - **It builds instead of chatting.** The prompt treats an architecture essay without real files as failure. Expect the agent to inspect the workspace, ask a short batch of questions, and then write files: an operating summary for itself, a capability matrix, an implementation contract, planning files, and the `now`, `next`, `blocked`, `improve`, and `recurring` queues. Then it starts on the first milestone.
 - **It is a multi-component system.** Over time the agent works toward a control plane, workers, a task graph engine, layered memory, model routing, approvals and budgets, evals, and a self-improvement loop. Expect many files, long sessions, and real token spend.
 - **It keeps going.** Its stopping rules say to continue until the current milestone is implemented and verified, a real blocker needs you, or you pause or redirect it.
@@ -408,6 +408,7 @@ This leads to several hard conclusions:
 - Retries are not enough when the workflow can send email, create tickets, trigger deploys, post messages, file expenses, or modify business records
 - Every side-effecting action should carry an idempotency key, effect identity, and replay policy
 - The system should record whether the effect was attempted, committed, retried, compensated, or intentionally skipped
+- When the outcome is unknown, for example after a timeout, look up what was saved or sent before trying again
 
 17. Multi-step external workflows need compensating actions.
 - If a workflow mutates multiple systems, the harness should record compensating actions or rollback paths for each forward action
@@ -441,6 +442,9 @@ This leads to several hard conclusions:
 23. Browser automation needs its own reliability stack.
 - Prefer named browser actions over one-off DOM scripts
 - Observe before acting
+- Press controls the way a person does, by position. A click from a script works even when another element covers the button
+- After every press, read the state that should have changed. A tool that answers “clicked” has proved nothing
+- Test at 320 pixels wide and on both sides of every breakpoint, where layouts break
 - Reuse auth and sessions safely
 - Capture screenshots and DOM evidence before and after risky actions
 - Use selector healing, action caching, and preview-before-commit where possible
@@ -2460,6 +2464,7 @@ Possible verification methods include:
 - human approval
 
 No task should be marked complete solely because the agent says so.
+Check through the path a real user takes. A shortcut, such as calling the function or clicking from a script, can pass while the user is blocked.
 
 RELIABILITY AND SAFETY
 

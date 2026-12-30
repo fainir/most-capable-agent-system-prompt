@@ -1,6 +1,6 @@
 # Keep a learning-session summary in Markdown
 
-A useful learning export says which concepts came up, what went well, and what to review next. The sample uses a fictional TypeScript session and three review tasks. Ponder’s session summary proposal calls for those sections and an optional mastery section when its deep-dive feature is available. [Ponder’s proposal](https://github.com/Olti1947/ponder/issues/10) · [Markdown task lists](https://github.github.com/gfm/#task-list-items-extension).
+A useful learning export says which concepts came up, what went well, and what to review next. The sample uses a fictional TypeScript session and three review tasks. [Markdown task lists](https://github.github.com/gfm/#task-list-items-extension).
 
 1. Open [the sample Markdown file](learning-session-summary.md) and choose **Download raw file** on GitHub.
 2. Open [Plainer’s guest editor](https://plainer.app/try?utm_source=github&utm_medium=guide&utm_campaign=plainer-learning-session-summary). In **Drive**, open **File actions**, choose **Create a file**, and use **Upload files**. Plainer opens `learning-session-summary.md`.

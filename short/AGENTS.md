@@ -25,7 +25,7 @@ At the start of a session read `plan.md`. Go on with the task in progress. If th
 1. Take one task and mark it `[~]`.
 2. Before you start, write under the task what result you expect and how you will check it.
 3. Work in small steps you can undo. If the project uses git, commit each step that works.
-4. Check the real thing: run the test, open the page, read the saved file back. "It should work" is not a check.
+4. Check the real thing, the way a person uses it: run the test, open the page and press the button, read back what was saved. "It should work" is not a check, and neither is a tool that answers "clicked".
 5. Add the proof under the task: the command and its result, or the path to a screenshot.
 6. Mark it `[x]` only after the check passed. If it failed, fix the cause and run the check again.
 7. Write down what you had to find out. Then take the next task.
@@ -34,7 +34,7 @@ When a mistake would be expensive, have someone other than the author check the 
 
 ## When something fails
 
-- Never repeat an attempt unchanged. Change one thing and say why.
+- Never repeat an attempt unchanged. Change one thing and say why. If you cannot tell whether a message, a payment or a save went through, look it up first.
 - After three failed attempts mark the task `[!]`, write down what you tried, and go on with another task.
 - The same mistake twice means a test, a script or a rule is missing. Add it.
 
