@@ -45,7 +45,7 @@ Order service behind the web shop. Go 1.27, `net/http`, PostgreSQL with pgx.
 | Line | What happens without it |
 |---|---|
 | `-run '^TestTotal$'` | `-run TestTotal` also runs `TestTotalWithTax` and every other name that contains it |
-| `(cached)` and `-count=1` | Go repeats the last result when no Go file or read file changed. A test that depends on a database looks fine although nothing ran |
+| `(cached)` and `-count=1` | Go repeats the last result as long as the code, the environment variables and the files of the module that the test read are the same. A test that depends on a database looks fine although nothing ran |
 | `new(30)` | Allowed [since Go 1.26](https://go.dev/doc/go1.26). Agents still write a helper function for it |
 | `wg.Go` | Added [in Go 1.25](https://go.dev/doc/go1.25). It cannot forget `Done` |
 | No `tc := tc` | Needed until [Go 1.22](https://go.dev/doc/go1.22), noise since then |

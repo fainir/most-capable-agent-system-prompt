@@ -48,7 +48,7 @@ This is your own setting. The rest of your team does not get it, but everyone ge
 | Tool | `AGENTS.md` | `CLAUDE.md` |
 |---|---|---|
 | [Claude Code](https://code.claude.com/docs/en/memory#agents-md) | Yes, if there is no `CLAUDE.md` | Yes |
-| [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Yes, also in subfolders and `~/.codex/AGENTS.md` | No. You can add it: `project_doc_fallback_filenames = ["CLAUDE.md"]` in `~/.codex/config.toml` |
+| [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | Yes, from the root of the project down to the folder you start it in, and `~/.codex/AGENTS.md` | No. You can add it: `project_doc_fallback_filenames = ["CLAUDE.md"]` in `~/.codex/config.toml` |
 | [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions) | Yes, the nearest one in the folder tree | Yes, one in the root |
 | [Gemini CLI](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md) | With `"context": { "fileName": ["AGENTS.md", "GEMINI.md"] }` in its settings | The same way |
 

@@ -2,7 +2,7 @@
 
 Copy the block to `CLAUDE.md` in the root of your repository. Change the names, and delete what does not fit.
 
-Next.js writes a file of its own for agents: `next dev` keeps a block in `AGENTS.md` that points to the documentation of your installed version. Claude Code reads only `CLAUDE.md` when both files are there, so the example starts with a line that brings `AGENTS.md` in.
+Next.js writes a file of its own for agents: since 16.3, `next dev` keeps a block in `AGENTS.md` that points to the documentation of your installed version. Claude Code reads only `CLAUDE.md` when both files are there, so the example starts with a line that brings `AGENTS.md` in.
 
 ```markdown
 @AGENTS.md
@@ -55,7 +55,7 @@ The web shop. Next.js 16 with the App Router and Cache Components, React 19, Typ
 
 **Without Cache Components** (`cacheComponents` is not set in `next.config.ts`): delete the line about `'use cache'`.
 
-**Still on Next.js 15:** keep `middleware.ts`, delete the `proxy.ts` and `revalidateTag` lines, and lint with ESLint directly. `next lint` is deprecated there.
+**Still on Next.js 15:** keep `middleware.ts`, delete the `proxy.ts` and `revalidateTag` lines and the sentence about building while the dev server runs, and lint with ESLint directly. `next lint` is deprecated there.
 
 **Biome in place of ESLint:** `npm run lint` runs `biome check`, and `npm run format` formats.
 
