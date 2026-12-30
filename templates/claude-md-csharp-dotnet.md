@@ -25,14 +25,14 @@ Before you say it is done: the build has no warnings, all tests pass, and the fo
 - C# 14. Nothing from C# 15, such as `union` types.
 
 ## Packages
-- Versions are in `Directory.Packages.props`, not in the `.csproj` files. Add with `dotnet package add <name>`, and ask first.
+- Versions are in `Directory.Packages.props`, not in the `.csproj` files. Add with `dotnet package add <name> --project src/Shop.Api`, and ask first.
 
 ## Tests
 - A bug fix starts with a test that fails without it.
 - Tests for endpoints use `WebApplicationFactory`. Database tests use the real database engine, not the in-memory provider.
 
 ## Careful
-- After a change to the model: `dotnet ef migrations add <Name> --project src/Shop.Data`. Never edit a migration that is on main, and never the model snapshot.
+- After a change to the model: `dotnet ef migrations add <Name> --project src/Shop.Data --startup-project src/Shop.Api`. Never edit a migration that is on main, and never the model snapshot.
 - Passwords and keys for development: `dotnet user-secrets`. Never in `appsettings.json`.
 ```
 
@@ -57,9 +57,11 @@ Look into `global.json`. Since the .NET 10 SDK it can [choose the test runner](h
 
 With the first one, a project is named with `--project`. With VSTest it stands alone: `dotnet test tests/Shop.Tests`.
 
+On the .NET 8 and 9 SDK the switch is in the project file, `TestingPlatformDotnetTestSupport`. If it is `true` there, the options of the first line come after two dashes: `dotnet test -- --filter-method "<full name>"`.
+
 ## Lines for other setups
 
-**.NET 9 or older:** `dotnet add package <name>`, the older word order, and `--filter` for one test.
+**.NET 9 or older:** `dotnet add src/Shop.Api package <name>`, the older word order. For one test see the table above.
 
 **Blazor or MVC:** name the project that has the pages, and what to open in the browser to see a change.
 

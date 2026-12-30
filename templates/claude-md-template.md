@@ -59,7 +59,7 @@ Ask of every line: would the agent get this wrong without it? If not, delete it.
 Anthropic recommends [fewer than 200 lines](https://code.claude.com/docs/en/memory#write-effective-instructions). Codex stops adding instruction files at [32 KiB](https://learn.chatgpt.com/docs/agent-configuration/agents-md). The examples here have about 30.
 
 **`CLAUDE.md` or `AGENTS.md`?**
-Use `AGENTS.md` if other tools work in the repository too. Claude Code reads it as well when there is no `CLAUDE.md`: [does Claude Code read AGENTS.md?](../docs/does-claude-code-read-agents-md.md)
+Use `AGENTS.md` if other tools work in the repository too. Claude Code reads it as well when there is no `CLAUDE.md` and no `CLAUDE.local.md`: [does Claude Code read AGENTS.md?](../docs/does-claude-code-read-agents-md.md)
 
 **Where does the file go?**
 In the root of the project, committed with the code. `~/.claude/CLAUDE.md` is for your own rules in all projects, `CLAUDE.local.md` for your own rules in one project. A `CLAUDE.md` in a subfolder is read when Claude works on files there.

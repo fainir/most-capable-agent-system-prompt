@@ -47,7 +47,7 @@ Use the wrapper `./mvnw`, not an installed `mvn`. Docker has to run for the data
 | `tools.jackson` | An agent may add Jackson 2 as a second library. The settings you made for Jackson 3 do not apply to it |
 | `RestClient` | Support for `RestTemplate` is [deprecated since Spring Boot 4.2](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes) |
 | `@Transactional` and calls from another class | A method that calls another one in the same class [goes past the transaction](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html). Nothing warns you |
-| Migrations are final | Flyway compares every migration that already ran with its file, and [stops when one was changed](https://documentation.red-gate.com/flyway/reference/configuration/flyway-namespace/flyway-validate-on-migrate-setting) |
+| Migrations are final | Flyway compares every migration that already ran with its file, and [stops when one was changed](https://documentation.red-gate.com/flyway/reference/commands/validate) |
 
 ## Lines for other setups
 
