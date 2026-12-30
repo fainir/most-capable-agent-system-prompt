@@ -28,6 +28,14 @@ curl -fsSL https://raw.githubusercontent.com/fainir/most-capable-agent-system-pr
 
 Then fill in its last section: your commands, what not to touch, and what is done differently in your project. Codex, Cursor and [Claude Code 2.1.277 or later](https://code.claude.com/docs/en/memory#agents-md) read `AGENTS.md` by themselves. If the project also has a `CLAUDE.md`, add the line `@AGENTS.md` to it.
 
+### CLAUDE.md and AGENTS.md templates
+
+The short version says how to work. These say what your agent has to know about your project. Copy one and change the names:
+
+- [Empty CLAUDE.md template](templates/claude-md-template.md), and what belongs in it
+- Filled in for [Python](templates/claude-md-python.md), [React and TypeScript](templates/claude-md-react-typescript.md), [Next.js](templates/claude-md-nextjs.md), [Java and Spring Boot](templates/claude-md-java-spring-boot.md), [Go](templates/claude-md-golang.md) and [C# and .NET](templates/claude-md-csharp-dotnet.md)
+- [Does Claude Code read AGENTS.md?](docs/does-claude-code-read-agents-md.md)
+
 ### Your first task
 
 New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md) as its first task and check the three rows it should return.
