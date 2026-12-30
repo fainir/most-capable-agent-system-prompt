@@ -3,7 +3,7 @@
 (() => {
   const CONTROLS = "a[href], button, input:not([type=hidden]), select, textarea, summary, [contenteditable=true], " +
     "[role=button], [role=link], [role=tab], [role=menuitem], [role=checkbox], [role=radio], [role=switch], [role=option]";
-  const DIALOG = "dialog[open], [role=dialog], [role=alertdialog], [aria-modal=true]";
+  const MODAL = "dialog:modal, [aria-modal=true]";
   // Nine points: the center, and eight between the center and the edge. The corners are left out, because a
   // round button does not receive taps there.
   const POINTS = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5], [0.5, 0.2], [0.5, 0.8], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
@@ -75,8 +75,8 @@
         by ??= hit;
       });
       if (!covered || (center && shownOnFocus(el))) continue;
-      const dialog = by.closest(DIALOG);
-      if (dialog && !dialog.contains(el)) continue; // a dialog covers the page on purpose
+      const modal = by.closest(MODAL);
+      if (modal && !modal.contains(el)) continue; // a modal dialog blocks the page on purpose, other pop-ups do not
       rows.push({ control: label(el), coveredBy: label(by.closest(CONTROLS) || by), center, points: `${covered} of ${POINTS.length}` });
     }
     scrollTo({ left: back[0], top: back[1], behavior: "instant" });

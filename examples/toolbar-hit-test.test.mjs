@@ -113,7 +113,7 @@ test("the checker stays quiet about things people can use", async () => {
   assert.deepEqual(await page.evaluate(() => coveredControls()), []);
 });
 
-test("the checker reports a bar over the last button and a layer over a card", async () => {
+test("the checker reports a bar, a layer over a card and a pop-up, but not a modal dialog", async () => {
   const page = await open("about:blank");
   await page.setContent(`
     <div style="height:900px"></div><button>Save</button>
@@ -123,4 +123,11 @@ test("the checker reports a bar over the last button and a layer over a card", a
   assert.deepEqual((await page.evaluate(() => coveredControls())).map((r) => [r.control, r.center]), [['button "Buy"', true]]);
   await page.setContent(`<button>Behind</button><div role="dialog" aria-modal="true" style="position:fixed;inset:0;background:#fff"><button>Close</button></div>`);
   assert.deepEqual(await page.evaluate(() => coveredControls()), []);
+  await page.setContent(`<button>Behind</button><dialog>Sure?<button>Yes</button></dialog>`);
+  await page.evaluate(() => document.querySelector("dialog").showModal());
+  assert.deepEqual(await page.evaluate(() => coveredControls()), []);
+  for (const tag of ['div role="dialog"', "dialog open"]) {
+    await page.setContent(`<button>Behind</button><${tag} style="position:fixed;inset:0 auto auto 0;margin:0;width:200px;height:80px;background:#fff">Tip</${tag.split(" ")[0]}>`);
+    assert.deepEqual((await page.evaluate(() => coveredControls())).map((r) => [r.control, r.center]), [['button "Behind"', true]]);
+  }
 });

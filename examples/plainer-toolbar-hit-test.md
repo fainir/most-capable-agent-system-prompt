@@ -53,7 +53,7 @@ On the broken toolbar at 320 pixels it returns:
 
 `center: true` means that a normal tap goes to the wrong place. `center: false` means that a part of the control is covered: here Undo works in the middle and fails at its right edge, which a check of the center alone does not show. An empty list means that it found nothing on top of the controls it looked at, at those nine points and at this width.
 
-It scrolls to each control and asks the browser which element is on top at nine points, with [`elementFromPoint()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint). It leaves out what is covered on purpose: disabled controls, a page behind an open dialog, a small button inside a card, and links that appear on keyboard focus.
+It scrolls to each control and asks the browser which element is on top at nine points, with [`elementFromPoint()`](https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint). It leaves out what is covered on purpose: disabled controls, a page behind an open modal dialog, a small button inside a card, and links that appear on keyboard focus.
 
 Run `widthsToTest()` to get the widths that matter for your page: 320, 375 and both sides of the breakpoints in its media queries, up to 1,440 pixels. For this example that is 320, 359, 360, 361 and 375. For other limits, use `widthsToTest({ min: 280, max: 1920 })`.
 
