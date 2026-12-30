@@ -53,6 +53,7 @@ New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md
 
 - **Want it ready-made?** [agent-harness](https://github.com/fainir/agent-harness) has the same operating rules as installable skills and hooks for Claude Code and Codex.
 - **Does your agent stop before the work is done?** [flipback](https://github.com/fainir/flipback) is a free Claude Code plugin that notices and sends it back to finish.
+- **Did your agent build a website or an app?** [Vibe coding security checklist](https://betterloopai.com/vibe-coding-security-checklist?utm_source=github&utm_medium=readme&utm_campaign=mcasp-checklist): 20 checks to run before strangers use it, with commands to copy and a prompt your agent can work through. It is a page of Betterloop, my website checker, and the commands need no account.
 - **Want someone to set it up with you?** [Ask for a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. You get a suggested workflow and a way to check the result, and we agree on scope and price before any work.
 - **Want practice tasks?** [Small exercises with a check at the end](examples/README.md), from SQL counts to form retries.
 
