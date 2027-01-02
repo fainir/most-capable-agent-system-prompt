@@ -36,8 +36,6 @@ Once that check passes, [try a second export in a fresh session](csv-exact-row-c
 
 [Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
 
-[Check a read permission with a fictional account](https://github.com/fainir/account-access#try-one-permission-in-a-controlled-demo). The local demo returns `COMPLETED` for the balance summary and `DENIED` for the details request, with zero extra provider reads. Repeat from a fresh terminal to start with a new fictional account.
-
 ### Try a prompt regression offline
 
 Would a parser that expects exactly `ok` accept `OK.`? [Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. The saved baseline passes all three cases. The changed replies fail two and exit with status `1`. In the second failure, `555-867-5309` becomes `Sure! Try (555) 867-5309.`, which breaks the required dashed format. Both runs use a local stub without an API key.
